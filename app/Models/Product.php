@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ProductType;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -71,5 +72,17 @@ class Product extends Model
     public function orderItems(): HasMany
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    /**
+     * المنتجات التي يراها العملاء والزوار فقط:
+     * المنتج ظاهر (is_active) ومشتله مفعّل (حساب مسؤوله مفعّل).
+     * الاستخدام: Product::visible()->get()
+     */
+    public function scopeVisible(Builder $query): Builder
+    {
+        return $query
+            ->where('products.is_active', true)
+            ->whereHas('nursery', fn (Builder $q) => $q->active());
     }
 }

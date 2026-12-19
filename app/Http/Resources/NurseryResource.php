@@ -36,6 +36,11 @@ class NurseryResource extends JsonResource
                 'name' => $this->wallet_name,
                 'account' => $this->wallet_account,
             ],
+            // يظهر فقط عند إرسال موقع المستخدم في تصفح المشاتل
+            'distance_km' => $this->when(
+                isset($this->resource->distance_km),
+                fn () => round((float) $this->resource->distance_km, 2)
+            ),
             'products_count' => $this->whenCounted('products'),
             'categories_count' => $this->whenCounted('categories'),
         ];

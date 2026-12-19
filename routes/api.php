@@ -9,7 +9,9 @@ use App\Http\Controllers\Api\V1\Auth\ProfileController;
 use App\Http\Controllers\Api\V1\Manager\CategoryController as ManagerCategoryController;
 use App\Http\Controllers\Api\V1\Manager\NurseryController as ManagerNurseryController;
 use App\Http\Controllers\Api\V1\Manager\ProductController as ManagerProductController;
+use App\Http\Controllers\Api\V1\Public\NurseryController;
 use App\Http\Controllers\Api\V1\Public\PlantTypeController;
+use App\Http\Controllers\Api\V1\Public\ProductController;
 use App\Http\Controllers\Api\V1\Public\SoilTypeController;
 use App\Support\ApiResponse;
 use Illuminate\Support\Facades\Route;
@@ -37,6 +39,16 @@ Route::prefix('v1')->group(function () {
         Route::post('/register', [AuthController::class, 'register']);
         Route::post('/login', [AuthController::class, 'login']);
     });
+
+    // Browse Nurseries
+    Route::get('/nurseries', [NurseryController::class, 'index']);
+    Route::get('/nurseries/{nursery}', [NurseryController::class, 'show'])->whereNumber('nursery');
+    Route::get('/nurseries/{nursery}/categories', [NurseryController::class, 'categories'])->whereNumber('nursery');
+    Route::get('/nurseries/{nursery}/products', [NurseryController::class, 'products'])->whereNumber('nursery');
+
+    // Browse Products + Search Products
+    Route::get('/products', [ProductController::class, 'index']);
+    Route::get('/products/{product}', [ProductController::class, 'show'])->whereNumber('product');
 
     // موسوعة النباتات والتربة
     Route::get('/plant-types', [PlantTypeController::class, 'index']);
