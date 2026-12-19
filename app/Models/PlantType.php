@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\CareLevel;
 use App\Enums\LightLevel;
 use App\Enums\SpaceSize;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -13,6 +14,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class PlantType extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'common_name',
         'scientific_name',

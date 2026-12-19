@@ -1,7 +1,16 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\NurseryController as AdminNurseryController;
+use App\Http\Controllers\Api\V1\Admin\PlantTypeController as AdminPlantTypeController;
+use App\Http\Controllers\Api\V1\Admin\SoilTypeController as AdminSoilTypeController;
+use App\Http\Controllers\Api\V1\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\ProfileController;
+use App\Http\Controllers\Api\V1\Manager\CategoryController as ManagerCategoryController;
+use App\Http\Controllers\Api\V1\Manager\NurseryController as ManagerNurseryController;
+use App\Http\Controllers\Api\V1\Manager\ProductController as ManagerProductController;
+use App\Http\Controllers\Api\V1\Public\PlantTypeController;
+use App\Http\Controllers\Api\V1\Public\SoilTypeController;
 use App\Support\ApiResponse;
 use Illuminate\Support\Facades\Route;
 
@@ -22,13 +31,20 @@ Route::prefix('v1')->group(function () {
     // للتأكد من أن الخادم يعمل
     Route::get('/ping', fn () => ApiResponse::success(['version' => 'v1'], 'Nabtati API is running'));
 
-    // ---------- مسارات عامة (زائر) ----------
+    // ================= مسارات عامة (زائر) =================
+
     Route::prefix('auth')->middleware('throttle:login')->group(function () {
         Route::post('/register', [AuthController::class, 'register']);
         Route::post('/login', [AuthController::class, 'login']);
     });
 
-    // ---------- مسارات تحتاج تسجيل دخول ----------
+    // موسوعة النباتات والتربة
+    Route::get('/plant-types', [PlantTypeController::class, 'index']);
+    Route::get('/plant-types/{plantType}', [PlantTypeController::class, 'show']);
+    Route::get('/soil-types', [SoilTypeController::class, 'index']);
+    Route::get('/soil-types/{soilType}', [SoilTypeController::class, 'show']);
+
+    // ================= مسارات تحتاج تسجيل دخول =================
     Route::middleware(['auth:sanctum', 'active'])->group(function () {
 
         // ---------- الحساب والملف الشخصي (كل الأدوار) ----------
@@ -41,12 +57,33 @@ Route::prefix('v1')->group(function () {
 
         // ---------- مدير النظام ----------
         Route::prefix('admin')->middleware('role:admin')->group(function () {
-            // تُضاف في الخطوة 5
+            // Manage Users
+            Route::get('/users', [AdminUserController::class, 'index']);
+            Route::get('/users/{user}', [AdminUserController::class, 'show']);
+            Route::patch('/users/{user}/status', [AdminUserController::class, 'updateStatus']);
+
+            // Manage Nurseries
+            Route::get('/nurseries', [AdminNurseryController::class, 'index']);
+            Route::get('/nurseries/{nursery}', [AdminNurseryController::class, 'show']);
+            Route::patch('/nurseries/{nursery}/status', [AdminNurseryController::class, 'updateStatus']);
+
+            // Manage Product Data (الموسوعة)
+            Route::apiResource('plant-types', AdminPlantTypeController::class)->only(['store', 'update', 'destroy']);
+            Route::apiResource('soil-types', AdminSoilTypeController::class)->only(['store', 'update', 'destroy']);
         });
 
         // ---------- مسؤول المشتل ----------
         Route::prefix('manager')->middleware('role:nursery_manager')->group(function () {
-            // تُضاف في الخطوة 6
+            // Manage Nursery Service Settings
+            Route::get('/nursery', [ManagerNurseryController::class, 'show']);
+            Route::put('/nursery', [ManagerNurseryController::class, 'update']);
+            Route::put('/nursery/settings', [ManagerNurseryController::class, 'updateSettings']);
+
+            // Manage Product Catalog
+            Route::apiResource('categories', ManagerCategoryController::class)->except(['show']);
+            Route::apiResource('products', ManagerProductController::class);
+            Route::post('/products/{product}/image', [ManagerProductController::class, 'uploadImage']);
+            Route::patch('/products/{product}/stock', [ManagerProductController::class, 'updateStock']);
         });
     });
 });
