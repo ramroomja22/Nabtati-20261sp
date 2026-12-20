@@ -5,14 +5,11 @@ namespace App\Listeners;
 use App\Enums\NotificationType;
 use App\Enums\PaymentStatus;
 use App\Events\PaymentReviewed;
-use App\Listeners\Concerns\LogsFailedNotification;
 use App\Services\Notifications\NotificationService;
-use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
+use Illuminate\Contracts\Queue\ShouldQueue;
 
-class SendPaymentReviewedNotification implements ShouldQueueAfterCommit
+class SendPaymentReviewedNotification implements ShouldQueue
 {
-    use LogsFailedNotification;
-
     public function __construct(private readonly NotificationService $notifications)
     {
     }

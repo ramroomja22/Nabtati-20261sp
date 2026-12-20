@@ -3,7 +3,6 @@
 namespace Tests\Feature\Payments;
 
 use App\Enums\OrderStatus;
-use App\Models\Nursery;
 use App\Models\Order;
 use App\Models\User;
 use Laravel\Sanctum\Sanctum;

@@ -4,14 +4,11 @@ namespace App\Listeners;
 
 use App\Enums\NotificationType;
 use App\Events\OrderCancelledByCustomer;
-use App\Listeners\Concerns\LogsFailedNotification;
 use App\Services\Notifications\NotificationService;
-use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
+use Illuminate\Contracts\Queue\ShouldQueue;
 
-class SendOrderCancelledNotification implements ShouldQueueAfterCommit
+class SendOrderCancelledNotification implements ShouldQueue
 {
-    use LogsFailedNotification;
-
     public function __construct(private readonly NotificationService $notifications)
     {
     }

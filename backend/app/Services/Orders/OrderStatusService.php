@@ -22,14 +22,9 @@ class OrderStatusService
         [$order, $previous] = DB::transaction(function () use ($order, $newStatus) {
             $locked = $this->lock($order);
             $previous = $locked->status;
-            $allowed = $previous->nextSteps($locked->receive_type);
 
-            if (! in_array($newStatus, $allowed, true)) {
-                $hint = $allowed === []
-                    ? 'No further status changes are allowed from this status.'
-                    : 'Allowed next status: '.implode(', ', array_map(fn (OrderStatus $s) => $s->value, $allowed)).'.';
-
-                throw new ConflictHttpException("Cannot change the order from \"{$previous->value}\" to \"{$newStatus->value}\". {$hint}");
+            if (! in_array($newStatus, $previous->nextSteps($locked->receive_type), true)) {
+                throw new ConflictHttpException("Cannot change the order from {$previous->value} to {$newStatus->value}.");
             }
 
             $locked->update(['status' => $newStatus]);
@@ -100,7 +95,7 @@ class OrderStatusService
     {
         OrderStatusChanged::dispatch($order, $previous, $reason);
 
-        Log::channel('orders')->info('Order status changed', [
+        Log::info('Order status changed', [
             'order_id' => $order->id,
             'from' => $previous->value,
             'to' => $order->status->value,

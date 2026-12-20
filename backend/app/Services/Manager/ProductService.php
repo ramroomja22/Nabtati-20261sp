@@ -13,8 +13,6 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
-use Symfony\Component\HttpKernel\Exception\HttpException;
-use Throwable;
 
 class ProductService
 {
@@ -96,22 +94,9 @@ class ProductService
 
     public function updateImage(Product $product, UploadedFile $image): Product
     {
-        $newPath = $image->store('products', 'public');
-
-        if ($newPath === false) {
-            throw new HttpException(500, 'Could not store the image. Please try again.');
-        }
-
         $oldPath = $product->image_path;
 
-        try {
-            $product->update(['image_path' => $newPath]);
-        } catch (Throwable $e) {
-            Storage::disk('public')->delete($newPath);
-            Log::error('Failed to save product image', ['product_id' => $product->id, 'error' => $e->getMessage()]);
-
-            throw $e;
-        }
+        $product->update(['image_path' => $image->store('products', 'public')]);
 
         if ($oldPath) {
             Storage::disk('public')->delete($oldPath);
@@ -122,21 +107,17 @@ class ProductService
 
     public function adjustStock(Product $product, int $quantity, User $by, ?string $note = null): Product
     {
-        DB::transaction(function () use ($product, $quantity, $by, $note) {
-            $locked = Product::whereKey($product->id)->lockForUpdate()->firstOrFail();
-            $before = $locked->stock_quantity;
+        $before = $product->stock_quantity;
 
-            $locked->update(['stock_quantity' => $quantity]);
+        $product->update(['stock_quantity' => $quantity]);
 
-            Log::channel('orders')->info('Stock adjusted manually', [
-                'product_id' => $locked->id,
-                'nursery_id' => $locked->nursery_id,
-                'before' => $before,
-                'after' => $quantity,
-                'by_user_id' => $by->id,
-                'note' => $note,
-            ]);
-        });
+        Log::info('Stock adjusted manually', [
+            'product_id' => $product->id,
+            'before' => $before,
+            'after' => $quantity,
+            'by_user_id' => $by->id,
+            'note' => $note,
+        ]);
 
         return $this->details($product->fresh());
     }

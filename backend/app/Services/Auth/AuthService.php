@@ -50,7 +50,7 @@ class AuthService
             return $user;
         });
 
-        Log::channel('security')->info('User registered', [
+        Log::info('User registered', [
             'user_id' => $user->id,
             'role' => $data['account_type'],
         ]);
@@ -65,7 +65,7 @@ class AuthService
         $user = User::where('email', $email)->first();
 
         if (! $user || ! Hash::check($password, $user->password_hash)) {
-            Log::channel('security')->warning('Failed login attempt', [
+            Log::warning('Failed login attempt', [
                 'email' => $email,
                 'ip' => request()->ip(),
             ]);
@@ -74,7 +74,7 @@ class AuthService
         }
 
         if (! $user->is_active) {
-            Log::channel('security')->notice('Login attempt on inactive account', ['user_id' => $user->id]);
+            Log::notice('Login attempt on inactive account', ['user_id' => $user->id]);
 
             throw new AccessDeniedHttpException(
                 $user->isNurseryManager()
@@ -119,6 +119,6 @@ class AuthService
             ->when($currentToken instanceof PersonalAccessToken, fn ($q) => $q->where('id', '!=', $currentToken->id))
             ->delete();
 
-        Log::channel('security')->info('Password changed', ['user_id' => $user->id]);
+        Log::info('Password changed', ['user_id' => $user->id]);
     }
 }

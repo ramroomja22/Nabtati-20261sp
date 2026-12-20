@@ -2,7 +2,6 @@
 
 namespace App\Services\Catalog;
 
-use App\Models\Category;
 use App\Models\Nursery;
 use App\Models\Product;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;

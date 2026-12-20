@@ -53,7 +53,7 @@ class PaymentService
 
         PaymentSubmitted::dispatch($payment);
 
-        Log::channel('payments')->info('Payment proof submitted', [
+        Log::info('Payment proof submitted', [
             'payment_id' => $payment->id,
             'order_id' => $order->id,
             'amount' => $payment->amount,

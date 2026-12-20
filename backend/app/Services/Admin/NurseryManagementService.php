@@ -40,7 +40,7 @@ class NurseryManagementService
             $manager->tokens()->delete();
         }
 
-        Log::channel('security')->info($isActive ? 'Nursery activated' : 'Nursery deactivated', [
+        Log::info($isActive ? 'Nursery activated' : 'Nursery deactivated', [
             'nursery_id' => $nursery->id,
             'manager_id' => $manager->id,
             'by_admin_id' => $admin->id,

@@ -64,6 +64,8 @@ class SalesReportTest extends PaymentTestCase
             ->assertStatus(422)->assertJsonValidationErrors(['to']);
         $this->getJson('/api/v1/manager/reports/sales?from=10-12-2026')
             ->assertStatus(422)->assertJsonValidationErrors(['from']);
+        $this->getJson('/api/v1/manager/reports/sales?to=2026-12-15')
+            ->assertOk()->assertJsonPath('data.period.from', '2026-11-16');
 
         Sanctum::actingAs($this->customer);
         $this->getJson('/api/v1/manager/reports/sales')->assertForbidden();

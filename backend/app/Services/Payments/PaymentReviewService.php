@@ -44,7 +44,7 @@ class PaymentReviewService
         PaymentReviewed::dispatch($payment->fresh());
         OrderStatusChanged::dispatch($order, OrderStatus::PendingConfirmation);
 
-        Log::channel('payments')->info('Payment confirmed', [
+        Log::info('Payment confirmed', [
             'payment_id' => $payment->id,
             'order_id' => $order->id,
             'by_manager_id' => $manager->id,
@@ -70,7 +70,7 @@ class PaymentReviewService
 
         PaymentReviewed::dispatch($payment->fresh());
 
-        Log::channel('payments')->info('Payment resubmission requested', [
+        Log::info('Payment resubmission requested', [
             'payment_id' => $payment->id,
             'order_id' => $payment->order_id,
             'by_manager_id' => $manager->id,

@@ -5,7 +5,6 @@ namespace Database\Factories;
 use App\Enums\CareLevel;
 use App\Enums\LightLevel;
 use App\Enums\SpaceSize;
-use App\Models\PlantType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class PlantTypeFactory extends Factory

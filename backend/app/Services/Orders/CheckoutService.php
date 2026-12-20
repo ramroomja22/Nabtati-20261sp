@@ -72,7 +72,7 @@ class CheckoutService
         foreach ($orders as $order) {
             OrderPlaced::dispatch($order);
 
-            Log::channel('orders')->info('Order placed', [
+            Log::info('Order placed', [
                 'order_id' => $order->id,
                 'customer_id' => $customer->id,
                 'nursery_id' => $order->nursery_id,

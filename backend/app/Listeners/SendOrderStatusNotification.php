@@ -4,14 +4,11 @@ namespace App\Listeners;
 
 use App\Enums\NotificationType;
 use App\Events\OrderStatusChanged;
-use App\Listeners\Concerns\LogsFailedNotification;
 use App\Services\Notifications\NotificationService;
-use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
+use Illuminate\Contracts\Queue\ShouldQueue;
 
-class SendOrderStatusNotification implements ShouldQueueAfterCommit
+class SendOrderStatusNotification implements ShouldQueue
 {
-    use LogsFailedNotification;
-
     public function __construct(private readonly NotificationService $notifications)
     {
     }

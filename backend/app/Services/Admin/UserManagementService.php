@@ -40,7 +40,7 @@ class UserManagementService
             $target->tokens()->delete();
         }
 
-        Log::channel('security')->info($isActive ? 'User activated' : 'User deactivated', [
+        Log::info($isActive ? 'User activated' : 'User deactivated', [
             'user_id' => $target->id,
             'by_admin_id' => $admin->id,
         ]);

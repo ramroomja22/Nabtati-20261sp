@@ -5,7 +5,6 @@ namespace Database\Factories;
 use App\Enums\OrderStatus;
 use App\Enums\ReceiveType;
 use App\Models\Nursery;
-use App\Models\Order;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 

@@ -14,15 +14,9 @@ class SalesReportRequest extends FormRequest
 
     public function rules(): array
     {
-        $to = ['nullable', 'date_format:Y-m-d'];
-
-        if ($this->filled('from')) {
-            $to[] = 'after_or_equal:from';
-        }
-
         return [
             'from' => ['nullable', 'date_format:Y-m-d'],
-            'to' => $to,
+            'to' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:from'],
         ];
     }
 

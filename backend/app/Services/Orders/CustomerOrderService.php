@@ -52,7 +52,7 @@ class CustomerOrderService
 
         OrderCancelledByCustomer::dispatch($order);
 
-        Log::channel('orders')->info('Order cancelled by customer', ['order_id' => $order->id]);
+        Log::info('Order cancelled by customer', ['order_id' => $order->id]);
 
         return $this->details($order);
     }
