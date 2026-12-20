@@ -7,10 +7,14 @@ use App\Http\Controllers\Api\V1\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\ProfileController;
 use App\Http\Controllers\Api\V1\Common\NotificationController;
+use App\Http\Controllers\Api\V1\Common\PaymentProofController;
 use App\Http\Controllers\Api\V1\Customer\CheckoutController;
 use App\Http\Controllers\Api\V1\Customer\OrderController as CustomerOrderController;
+use App\Http\Controllers\Api\V1\Customer\PaymentController as CustomerPaymentController;
 use App\Http\Controllers\Api\V1\Manager\CategoryController as ManagerCategoryController;
 use App\Http\Controllers\Api\V1\Manager\NurseryController as ManagerNurseryController;
+use App\Http\Controllers\Api\V1\Manager\OrderController as ManagerOrderController;
+use App\Http\Controllers\Api\V1\Manager\PaymentReviewController;
 use App\Http\Controllers\Api\V1\Manager\ProductController as ManagerProductController;
 use App\Http\Controllers\Api\V1\Public\NurseryController;
 use App\Http\Controllers\Api\V1\Public\PlantTypeController;
@@ -78,6 +82,9 @@ Route::prefix('v1')->group(function () {
             Route::patch('/{notification}/read', [NotificationController::class, 'markAsRead'])->whereNumber('notification');
         });
 
+        // ---------- صورة إثبات الدفع (صاحب الطلب أو مسؤول المشتل) ----------
+        Route::get('/payments/{payment}/proof', [PaymentProofController::class, 'show'])->whereNumber('payment');
+
         // ---------- العميل ----------
         Route::middleware('role:customer')->group(function () {
             // Manage Orders + Choose Delivery or Pickup + Select Arrangement/Design Service
@@ -86,6 +93,9 @@ Route::prefix('v1')->group(function () {
             Route::post('/orders', [CustomerOrderController::class, 'store']);
             Route::get('/orders/{order}', [CustomerOrderController::class, 'show'])->whereNumber('order');
             Route::post('/orders/{order}/cancel', [CustomerOrderController::class, 'cancel'])->whereNumber('order');
+
+            // Upload Payment Proof
+            Route::post('/orders/{order}/payments', [CustomerPaymentController::class, 'store'])->whereNumber('order');
         });
 
         // ---------- مدير النظام ----------
@@ -117,6 +127,16 @@ Route::prefix('v1')->group(function () {
             Route::apiResource('products', ManagerProductController::class);
             Route::post('/products/{product}/image', [ManagerProductController::class, 'uploadImage']);
             Route::patch('/products/{product}/stock', [ManagerProductController::class, 'updateStock']);
+
+            // Manage Customer Orders
+            Route::get('/orders', [ManagerOrderController::class, 'index']);
+            Route::get('/orders/{order}', [ManagerOrderController::class, 'show'])->whereNumber('order');
+
+            // Review Payment Proof
+            Route::post('/orders/{order}/payments/{payment}/confirm', [PaymentReviewController::class, 'confirm'])
+                ->whereNumber(['order', 'payment']);
+            Route::post('/orders/{order}/payments/{payment}/request-resubmit', [PaymentReviewController::class, 'requestResubmit'])
+                ->whereNumber(['order', 'payment']);
         });
     });
 });

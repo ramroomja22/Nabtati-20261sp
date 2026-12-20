@@ -25,6 +25,12 @@ class OrderPolicy
         return $this->ownsAsCustomer($user, $order) ? Response::allow() : $this->notFound();
     }
 
+    /** رفع إثبات دفع: صاحب الطلب فقط */
+    public function pay(User $user, Order $order): Response
+    {
+        return $this->ownsAsCustomer($user, $order) ? Response::allow() : $this->notFound();
+    }
+
     public function manage(User $user, Order $order): Response
     {
         return $this->ownsAsManager($user, $order) ? Response::allow() : $this->notFound();

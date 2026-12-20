@@ -29,14 +29,7 @@ class OrderDetailResource extends OrderResource
                 'line_total' => round((float) $item->unit_price * $item->quantity, 2),
             ])->values(),
 
-            'payments' => $this->payments->sortByDesc('id')->map(fn ($payment) => [
-                'id' => $payment->id,
-                'amount' => (float) $payment->amount,
-                'status' => $payment->status->value,
-                'status_label' => $payment->status->label(),
-                'submitted_at' => $payment->submitted_at?->toIso8601String(),
-                'reviewed_at' => $payment->reviewed_at?->toIso8601String(),
-            ])->values(),
+            'payments' => PaymentResource::collection($this->payments->sortByDesc('id')->values()),
 
             // ماذا يفعل العميل ليدفع: يحوّل المبلغ لمحفظة المشتل ثم يرفع صورة الإثبات (الخطوة 10)
             'payment_instructions' => $awaitingPayment ? [
