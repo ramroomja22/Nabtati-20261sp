@@ -7,6 +7,8 @@ use App\Http\Controllers\Api\V1\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\ProfileController;
 use App\Http\Controllers\Api\V1\Common\NotificationController;
+use App\Http\Controllers\Api\V1\Customer\CheckoutController;
+use App\Http\Controllers\Api\V1\Customer\OrderController as CustomerOrderController;
 use App\Http\Controllers\Api\V1\Manager\CategoryController as ManagerCategoryController;
 use App\Http\Controllers\Api\V1\Manager\NurseryController as ManagerNurseryController;
 use App\Http\Controllers\Api\V1\Manager\ProductController as ManagerProductController;
@@ -74,6 +76,16 @@ Route::prefix('v1')->group(function () {
             Route::get('/unread-count', [NotificationController::class, 'unreadCount']);
             Route::patch('/read-all', [NotificationController::class, 'markAllAsRead']);
             Route::patch('/{notification}/read', [NotificationController::class, 'markAsRead'])->whereNumber('notification');
+        });
+
+        // ---------- العميل ----------
+        Route::middleware('role:customer')->group(function () {
+            // Manage Orders + Choose Delivery or Pickup + Select Arrangement/Design Service
+            Route::post('/checkout/preview', [CheckoutController::class, 'preview']);
+            Route::get('/orders', [CustomerOrderController::class, 'index']);
+            Route::post('/orders', [CustomerOrderController::class, 'store']);
+            Route::get('/orders/{order}', [CustomerOrderController::class, 'show'])->whereNumber('order');
+            Route::post('/orders/{order}/cancel', [CustomerOrderController::class, 'cancel'])->whereNumber('order');
         });
 
         // ---------- مدير النظام ----------
