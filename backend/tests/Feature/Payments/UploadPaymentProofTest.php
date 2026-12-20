@@ -9,9 +9,6 @@ use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\Sanctum;
 
-/**
- * Use Case: Upload Payment Proof
- */
 class UploadPaymentProofTest extends PaymentTestCase
 {
     public function test_customer_uploads_payment_proof_and_manager_is_notified(): void
@@ -20,7 +17,7 @@ class UploadPaymentProofTest extends PaymentTestCase
 
         $this->post("/api/v1/orders/{$this->order->id}/payments", [
             'proof' => $this->proofFile(),
-            'amount' => 1, // يُتجاهل: المبلغ يؤخذ من الطلب
+            'amount' => 1,
         ])->assertCreated()
             ->assertJsonPath('data.status', 'pending_review')
             ->assertJsonPath('data.amount', 60000);
@@ -93,6 +90,6 @@ class UploadPaymentProofTest extends PaymentTestCase
         $this->getJson("/api/v1/orders/{$this->order->id}")
             ->assertOk()
             ->assertJsonPath('data.payments.0.status', 'pending_review')
-            ->assertJsonPath('data.payment_instructions', null); // لا داعي للتعليمات وهناك إثبات قيد المراجعة
+            ->assertJsonPath('data.payment_instructions', null);
     }
 }

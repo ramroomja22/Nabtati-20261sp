@@ -5,12 +5,6 @@ namespace App\Support;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 
-/**
- * شكل موحد لكل ردود الـ API:
- *
- * نجاح: { "success": true,  "message": "...", "data": ..., "meta": {...} }
- * خطأ:  { "success": false, "message": "...", "errors": {...} }
- */
 class ApiResponse
 {
     public static function success(mixed $data = null, string $message = 'OK', int $status = 200, array $meta = []): JsonResponse
@@ -33,10 +27,6 @@ class ApiResponse
         return self::success($data, $message, 201);
     }
 
-    /**
-     * رد لقائمة مقسّمة صفحات.
-     * $resourceClass هو الـ API Resource الذي يحدد شكل كل عنصر.
-     */
     public static function paginated(LengthAwarePaginator $paginator, string $resourceClass, string $message = 'OK'): JsonResponse
     {
         return self::success(

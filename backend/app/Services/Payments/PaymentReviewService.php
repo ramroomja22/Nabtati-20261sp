@@ -14,15 +14,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
-/**
- * Use Case: Review Payment Proof (مسؤول المشتل)
- *
- * تأكيد الدفع هو اللحظة الوحيدة التي يُخصم فيها المخزون:
- *   pending_confirmation  --(تأكيد الدفع)-->  confirmed  + خصم المخزون
- *
- * الحماية من الخصم مرتين: الطلب والدفعة يُقفلان، ونتأكد أن الدفعة ما زالت
- * "بانتظار المراجعة" والطلب "بانتظار التأكيد". الضغطة الثانية ترجع 409 ولا تخصم شيئاً.
- */
 class PaymentReviewService
 {
     public function __construct(private readonly InventoryService $inventory)
@@ -37,7 +28,6 @@ class PaymentReviewService
 
             $this->ensureReviewable($locked, $order);
 
-            // إذا كانت الكمية غير كافية يرمي 409 وتُلغى الـ Transaction كاملة
             $this->inventory->deductForOrder($order, $manager);
 
             $locked->update([
@@ -63,10 +53,6 @@ class PaymentReviewService
         return $payment->fresh();
     }
 
-    /**
-     * الإثبات غير صحيح: يطلب المسؤول من العميل رفع إثبات جديد.
-     * الطلب يبقى "بانتظار التأكيد" ولا يتغير المخزون.
-     */
     public function requestResubmission(Payment $payment, User $manager): Payment
     {
         DB::transaction(function () use ($payment, $manager) {

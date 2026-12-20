@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * عروض الأسعار التي يرسلها المشتل للطلب الخاص
-     */
     public function up(): void
     {
         Schema::create('quotations', function (Blueprint $table) {

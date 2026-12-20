@@ -8,12 +8,6 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 
-/**
- * يُنشئ مستخدمين وهميين للاختبارات والبيانات التجريبية.
- * كلمة المرور الافتراضية لكل مستخدم وهمي: password
- *
- * @extends Factory<User>
- */
 class UserFactory extends Factory
 {
     protected static ?string $password;
@@ -30,7 +24,6 @@ class UserFactory extends Factory
         ];
     }
 
-    /** مسؤول مشتل */
     public function nurseryManager(): static
     {
         return $this->state(fn () => [
@@ -38,7 +31,6 @@ class UserFactory extends Factory
         ]);
     }
 
-    /** مدير نظام */
     public function admin(): static
     {
         return $this->state(fn () => [
@@ -46,7 +38,6 @@ class UserFactory extends Factory
         ]);
     }
 
-    /** حساب معطّل */
     public function inactive(): static
     {
         return $this->state(fn () => ['is_active' => false]);

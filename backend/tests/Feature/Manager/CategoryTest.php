@@ -9,9 +9,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
-/**
- * Use Case: Manage Product Catalog (الفئات)
- */
 class CategoryTest extends TestCase
 {
     use RefreshDatabase;
@@ -28,7 +25,7 @@ class CategoryTest extends TestCase
     public function test_manager_sees_only_own_categories(): void
     {
         Category::factory()->count(2)->for($this->nursery)->create();
-        Category::factory()->create(); // مشتل آخر
+        Category::factory()->create();
 
         $this->getJson('/api/v1/manager/categories')
             ->assertOk()
@@ -53,7 +50,7 @@ class CategoryTest extends TestCase
     public function test_category_name_is_unique_per_nursery_only(): void
     {
         Category::factory()->for($this->nursery)->create(['name' => 'Seeds']);
-        Category::factory()->create(['name' => 'Outdoor']); // نفس الاسم مسموح لأنه في مشتل آخر
+        Category::factory()->create(['name' => 'Outdoor']);
 
         $this->postJson('/api/v1/manager/categories', ['name' => 'Seeds'])
             ->assertStatus(422)

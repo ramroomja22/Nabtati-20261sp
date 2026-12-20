@@ -8,9 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-/**
- * طلب خاص (ترتيب مناسبة، تنسيق حديقة، مساعدة بالزراعة)
- */
 class SpecialRequest extends Model
 {
     protected $fillable = [

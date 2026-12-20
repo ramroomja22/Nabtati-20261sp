@@ -4,17 +4,6 @@ namespace App\Services\Orders;
 
 use App\Models\Nursery;
 
-/**
- * Use Case: Choose Delivery or Pickup
- *
- * حساب المسافة ورسوم التوصيل:
- *   المسافة = Haversine (مسافة مستقيمة بين نقطتين على سطح الأرض بالكيلومتر)
- *   الرسوم  = الرسم الأساسي للمشتل + (سعر الكيلومتر للمشتل × المسافة)
- *   ثم تُقرّب للأعلى لأقرب 100 ليرة.
- *
- * ملاحظة: المسافة مستقيمة وليست طول الطريق الفعلي. لاستخدام خدمة خرائط لاحقاً
- * يكفي تعديل هذا الكلاس فقط.
- */
 class DeliveryFeeCalculator
 {
     private const EARTH_RADIUS_KM = 6371;
@@ -39,9 +28,6 @@ class DeliveryFeeCalculator
         return (float) (ceil($fee / self::ROUND_TO) * self::ROUND_TO);
     }
 
-    /**
-     * @return array{distance_km: float, fee: float}
-     */
     public function calculate(Nursery $nursery, float $customerLat, float $customerLng): array
     {
         $distance = $this->distanceKm((float) $nursery->latitude, (float) $nursery->longitude, $customerLat, $customerLng);

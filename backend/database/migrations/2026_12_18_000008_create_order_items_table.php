@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * عناصر الطلب: السعر يُنسخ وقت الطلب حتى لا يتغير الطلب القديم
-     */
     public function up(): void
     {
         Schema::create('order_items', function (Blueprint $table) {

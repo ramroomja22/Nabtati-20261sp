@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * الطلبات: كل طلب تابع لعميل واحد ومشتل واحد
-     */
     public function up(): void
     {
         Schema::create('orders', function (Blueprint $table) {

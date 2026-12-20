@@ -14,13 +14,6 @@ use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Throwable;
 
-/**
- * Use Case: Upload Payment Proof
- *
- * العميل يحوّل المبلغ لمحفظة المشتل خارج التطبيق، ثم يرفع صورة الإثبات هنا.
- * الصورة تُحفظ في مجلد خاص (storage/app/private) لا يمكن فتحه برابط مباشر،
- * ولا يراها إلا صاحب الطلب ومسؤول المشتل.
- */
 class PaymentService
 {
     public const PROOF_DISK = 'local';
@@ -46,14 +39,13 @@ class PaymentService
                 }
 
                 return $locked->payments()->create([
-                    'amount' => $locked->total_price, // المبلغ من الطلب نفسه، لا من التطبيق
+                    'amount' => $locked->total_price,
                     'proof_path' => $path,
                     'status' => PaymentStatus::PendingReview,
                     'submitted_at' => now(),
                 ]);
             });
         } catch (Throwable $e) {
-            // فشل الحفظ: نحذف الصورة المرفوعة حتى لا يبقى ملف يتيم
             Storage::disk(self::PROOF_DISK)->delete($path);
 
             throw $e;

@@ -5,9 +5,6 @@ namespace App\Http\Requests\Auth;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/**
- * تعديل الملف الشخصي: كل الحقول اختيارية، يُعدَّل فقط ما يُرسل.
- */
 class UpdateProfileRequest extends FormRequest
 {
     public function authorize(): bool

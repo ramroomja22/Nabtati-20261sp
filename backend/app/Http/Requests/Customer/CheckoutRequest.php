@@ -7,20 +7,6 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
-/**
- * بيانات السلة عند المعاينة وعند إتمام الطلب (نفس الشكل للطلبين).
- *
- * {
- *   "items": [ {"product_id": 1, "quantity": 2}, {"product_id": 21, "quantity": 1} ],
- *   "receive_type": "delivery",                    // الطريقة الافتراضية لكل المشاتل
- *   "options": [                                   // اختياري: إعدادات خاصة لمشتل معين
- *     {"nursery_id": 3, "receive_type": "pickup", "arrangement_requested": true}
- *   ],
- *   "delivery_address": "دمشق - المزة",            // مطلوبة إذا كان هناك توصيل
- *   "delivery_latitude": 33.5138,
- *   "delivery_longitude": 36.2765
- * }
- */
 class CheckoutRequest extends FormRequest
 {
     public function authorize(): bool
@@ -48,9 +34,6 @@ class CheckoutRequest extends FormRequest
         ];
     }
 
-    /**
-     * إذا اختار العميل التوصيل لأي مشتل، يجب إرسال العنوان والموقع.
-     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator) {

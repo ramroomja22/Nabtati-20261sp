@@ -9,9 +9,6 @@ use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
-/**
- * Use Case: Manage Profile
- */
 class ProfileTest extends TestCase
 {
     use RefreshDatabase;

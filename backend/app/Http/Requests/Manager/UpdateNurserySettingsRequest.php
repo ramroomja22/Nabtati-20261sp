@@ -6,10 +6,6 @@ use App\Enums\StoreStatus;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/**
- * Use Case: Manage Nursery Service Settings
- * حالة المتجر، التوصيل ورسومه، خدمة الترتيب ورسومها، بيانات المحفظة.
- */
 class UpdateNurserySettingsRequest extends FormRequest
 {
     private const MAX_FEE = 10000000;

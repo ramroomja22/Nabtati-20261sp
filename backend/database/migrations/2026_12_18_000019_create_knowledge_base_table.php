@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * قاعدة معرفة المساعد الذكي (يديرها مدير النظام)
-     */
     public function up(): void
     {
         Schema::create('knowledge_base', function (Blueprint $table) {

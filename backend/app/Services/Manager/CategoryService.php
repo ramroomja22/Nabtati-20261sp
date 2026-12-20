@@ -6,9 +6,6 @@ use App\Models\Category;
 use App\Models\Nursery;
 use Illuminate\Database\Eloquent\Collection;
 
-/**
- * فئات منتجات المشتل (جزء من Manage Product Catalog)
- */
 class CategoryService
 {
     public function list(Nursery $nursery): Collection
@@ -28,9 +25,6 @@ class CategoryService
         return $category->loadCount('products');
     }
 
-    /**
-     * عند حذف فئة تبقى منتجاتها موجودة بدون فئة (category_id = null)
-     */
     public function delete(Category $category): void
     {
         $category->delete();

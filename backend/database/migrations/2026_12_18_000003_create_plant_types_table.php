@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * موسوعة أنواع النباتات (يديرها مدير النظام)
-     */
     public function up(): void
     {
         Schema::create('plant_types', function (Blueprint $table) {

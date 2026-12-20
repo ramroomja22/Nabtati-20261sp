@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * رسائل المحادثة (من المستخدم أو من المساعد)
-     */
     public function up(): void
     {
         Schema::create('messages', function (Blueprint $table) {

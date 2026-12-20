@@ -8,9 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-/**
- * تذكير عناية لنبتة في الحديقة
- */
 class CareReminder extends Model
 {
     protected $fillable = [

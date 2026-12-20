@@ -15,25 +15,12 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
-/**
- * Use Cases: Manage Orders (إنشاء الطلب) + Choose Delivery or Pickup + Select Arrangement/Design Service
- *
- * السلة موجودة في التطبيق. عند الإتمام يرسلها التطبيق، والخادم:
- * 1. يتحقق من كل منتج (ظاهر، من مشتل مفعّل، والكمية متوفرة).
- * 2. يقسّمها تلقائياً إلى طلب مستقل لكل مشتل.
- * 3. يحسب بنفسه الأسعار ورسوم التوصيل والترتيب (لا يثق بأي سعر من التطبيق).
- *
- * ملاحظة مهمة: إنشاء الطلب لا يخصم المخزون. الخصم يتم فقط عند تأكيد الدفع (الخطوة 10).
- */
 class CheckoutService
 {
     public function __construct(private readonly DeliveryFeeCalculator $deliveryFees)
     {
     }
 
-    /**
-     * معاينة السلة قبل الإتمام: لا يُحفظ أي شيء.
-     */
     public function preview(array $data): array
     {
         [$groups, $unavailable] = $this->buildGroups($data);
@@ -46,11 +33,6 @@ class CheckoutService
         ];
     }
 
-    /**
-     * إنشاء الطلبات (طلب لكل مشتل) داخل Transaction واحدة.
-     *
-     * @return Collection<int, Order>
-     */
     public function place(User $customer, array $data): Collection
     {
         [$groups, $unavailable] = $this->buildGroups($data);
@@ -79,7 +61,7 @@ class CheckoutService
                     $order->items()->create([
                         'product_id' => $item['product']->id,
                         'quantity' => $item['quantity'],
-                        'unit_price' => $item['unit_price'], // السعر وقت الطلب
+                        'unit_price' => $item['unit_price'],
                     ]);
                 }
 
@@ -101,13 +83,6 @@ class CheckoutService
         return $orders;
     }
 
-    // ------------------------------------------------------------------
-
-    /**
-     * يجمع منتجات السلة حسب المشتل ويحسب كل شيء لكل مجموعة.
-     *
-     * @return array{0: Collection<int, array>, 1: array<int>}
-     */
     private function buildGroups(array $data): array
     {
         $quantities = collect($data['items'])->mapWithKeys(fn ($i) => [(int) $i['product_id'] => (int) $i['quantity']]);
@@ -145,14 +120,12 @@ class CheckoutService
         $issues = [];
         $warnings = [];
 
-        // ---- حالة المتجر ----
         if ($nursery->store_status === StoreStatus::Closed) {
             $issues[] = 'This nursery is currently closed and is not accepting orders.';
         } elseif ($nursery->store_status === StoreStatus::Busy) {
             $warnings[] = 'This nursery is busy right now, so your order may take longer than usual.';
         }
 
-        // ---- المنتجات والكميات (السعر من قاعدة البيانات وليس من التطبيق) ----
         $items = $products->map(function (Product $product) use ($quantities, &$issues) {
             $quantity = $quantities[$product->id];
 
@@ -172,7 +145,6 @@ class CheckoutService
 
         $productsTotal = round($items->sum('line_total'), 2);
 
-        // ---- التوصيل أو الاستلام ----
         $deliveryFee = 0.0;
         $distanceKm = null;
 
@@ -190,7 +162,6 @@ class CheckoutService
             }
         }
 
-        // ---- خدمة الترتيب / التصميم ----
         $arrangementFee = 0.0;
 
         if ($arrangementRequested) {

@@ -7,9 +7,6 @@ use App\Models\Order;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-/**
- * تغيّرت حالة طلب (يُرسل للعميل)
- */
 class OrderStatusChanged
 {
     use Dispatchable, SerializesModels;

@@ -2,10 +2,6 @@
 
 namespace App\Enums;
 
-/**
- * حالات الطلب
- * القيم مطابقة تماماً لقيم الـ enum في قاعدة البيانات (ERD v2).
- */
 enum OrderStatus: string
 {
     case PendingConfirmation = 'pending_confirmation';
@@ -17,7 +13,6 @@ enum OrderStatus: string
     case Cancelled = 'cancelled';
     case Rejected = 'rejected';
 
-    /** الاسم العربي للحالة (يظهر في الإشعارات) */
     public function label(): string
     {
         return match ($this) {

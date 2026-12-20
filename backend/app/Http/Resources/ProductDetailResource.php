@@ -4,12 +4,6 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 
-/**
- * صفحة تفاصيل المنتج للعميل:
- * نفس بيانات ProductResource + معلومات العناية الكاملة من الموسوعة + بيانات المشتل وخدماته.
- *
- * @mixin \App\Models\Product
- */
 class ProductDetailResource extends ProductResource
 {
     public function toArray(Request $request): array

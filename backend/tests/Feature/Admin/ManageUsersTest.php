@@ -7,9 +7,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
-/**
- * Use Case: Manage Users
- */
 class ManageUsersTest extends TestCase
 {
     use RefreshDatabase;
@@ -40,7 +37,7 @@ class ManageUsersTest extends TestCase
             ->assertOk()
             ->assertJsonCount(2, 'data')
             ->assertJsonPath('meta.pagination.per_page', 2)
-            ->assertJsonPath('meta.pagination.total', 4) // 3 + admin
+            ->assertJsonPath('meta.pagination.total', 4)
             ->assertJsonMissingPath('data.0.password_hash');
     }
 

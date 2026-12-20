@@ -8,9 +8,6 @@ use App\Listeners\Concerns\LogsFailedNotification;
 use App\Services\Notifications\NotificationService;
 use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
 
-/**
- * إشعار العميل عند تغيّر حالة طلبه.
- */
 class SendOrderStatusNotification implements ShouldQueueAfterCommit
 {
     use LogsFailedNotification;

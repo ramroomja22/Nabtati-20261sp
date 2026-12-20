@@ -7,11 +7,6 @@ use App\Enums\PaymentStatus;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
-/**
- * تفاصيل الطلب: الملخص + المنتجات بأسعارها وقت الطلب + محاولات الدفع + تعليمات الدفع
- *
- * @mixin \App\Models\Order
- */
 class OrderDetailResource extends OrderResource
 {
     public function toArray(Request $request): array
@@ -31,7 +26,6 @@ class OrderDetailResource extends OrderResource
 
             'payments' => PaymentResource::collection($this->payments->sortByDesc('id')->values()),
 
-            // ماذا يفعل العميل ليدفع: يحوّل المبلغ لمحفظة المشتل ثم يرفع صورة الإثبات (الخطوة 10)
             'payment_instructions' => $awaitingPayment ? [
                 'amount' => (float) $this->total_price,
                 'wallet_name' => $this->nursery->wallet_name,

@@ -8,9 +8,6 @@ use App\Enums\SpaceSize;
 use App\Models\PlantType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/**
- * @extends Factory<PlantType>
- */
 class PlantTypeFactory extends Factory
 {
     public function definition(): array

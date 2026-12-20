@@ -6,10 +6,6 @@ use App\Enums\OrderStatus;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/**
- * طلبات المشتل: ?status=&search=&per_page=
- * search: رقم الطلب أو اسم العميل أو هاتفه
- */
 class ListOrdersRequest extends FormRequest
 {
     public function authorize(): bool

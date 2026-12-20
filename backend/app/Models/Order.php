@@ -9,9 +9,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-/**
- * طلب شراء: تابع لعميل واحد ومشتل واحد
- */
 class Order extends Model
 {
     use HasFactory;

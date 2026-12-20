@@ -6,9 +6,6 @@ use App\Enums\RoleName;
 use App\Models\Role;
 use Illuminate\Database\Seeder;
 
-/**
- * الأدوار الثلاثة في النظام
- */
 class RoleSeeder extends Seeder
 {
     public function run(): void

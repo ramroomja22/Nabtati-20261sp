@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * المشاتل: كل مشتل له مسؤول واحد فقط (manager_id فريد)
-     */
     public function up(): void
     {
         Schema::create('nurseries', function (Blueprint $table) {

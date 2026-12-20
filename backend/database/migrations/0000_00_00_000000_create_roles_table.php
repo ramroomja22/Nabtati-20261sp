@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * جدول الأدوار: customer, nursery_manager, admin
-     */
     public function up(): void
     {
         Schema::create('roles', function (Blueprint $table) {

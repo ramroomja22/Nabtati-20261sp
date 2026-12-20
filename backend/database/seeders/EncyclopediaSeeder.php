@@ -9,10 +9,6 @@ use App\Models\PlantType;
 use App\Models\SoilType;
 use Illuminate\Database\Seeder;
 
-/**
- * بيانات أولية لموسوعة النباتات (16 نوعاً) والتربة (5 أنواع).
- * مدير النظام يستطيع تعديلها أو إضافة غيرها لاحقاً من لوحة الإدارة.
- */
 class EncyclopediaSeeder extends Seeder
 {
     public function run(): void
@@ -26,10 +22,6 @@ class EncyclopediaSeeder extends Seeder
         }
     }
 
-    /**
-     * ترتيب الحقول في كل سطر:
-     * الاسم، الاسم العلمي، الوصف، السقاية، الإضاءة، الحرارة، الرطوبة، التسميد، التربة، مستوى الإضاءة، المساحة، الصعوبة
-     */
     private function plants(): array
     {
         $rows = [

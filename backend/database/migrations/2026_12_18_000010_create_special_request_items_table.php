@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * منتجات الطلب الخاص
-     */
     public function up(): void
     {
         Schema::create('special_request_items', function (Blueprint $table) {

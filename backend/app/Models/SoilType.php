@@ -6,9 +6,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-/**
- * نوع تربة في الموسوعة (يديره مدير النظام)
- */
 class SoilType extends Model
 {
     use HasFactory;

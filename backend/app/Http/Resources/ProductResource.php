@@ -6,12 +6,6 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
 
-/**
- * بيانات المنتج: يستخدمها مسؤول المشتل، وتصفح العملاء.
- * العلاقات (الفئة، نوع النبات، التربة، البذور، المشتل) تظهر فقط إذا حُمّلت.
- *
- * @mixin \App\Models\Product
- */
 class ProductResource extends JsonResource
 {
     public function toArray(Request $request): array

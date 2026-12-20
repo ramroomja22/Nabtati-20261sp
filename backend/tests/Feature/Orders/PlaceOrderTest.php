@@ -6,9 +6,6 @@ use App\Enums\StoreStatus;
 use App\Models\Order;
 use Laravel\Sanctum\Sanctum;
 
-/**
- * Use Case: Manage Orders (إنشاء الطلب)
- */
 class PlaceOrderTest extends CheckoutTestCase
 {
     public function test_customer_places_one_order_per_nursery(): void
@@ -63,7 +60,7 @@ class PlaceOrderTest extends CheckoutTestCase
         Sanctum::actingAs($this->customer);
 
         $this->postJson('/api/v1/orders', [
-            'items' => [['product_id' => $this->productA->id, 'quantity' => 1, 'price' => 1]], // سعر من التطبيق يُتجاهل
+            'items' => [['product_id' => $this->productA->id, 'quantity' => 1, 'price' => 1]],
             'receive_type' => 'pickup',
         ])->assertCreated();
 
@@ -83,7 +80,6 @@ class PlaceOrderTest extends CheckoutTestCase
             ->assertStatus(422)
             ->assertJsonValidationErrors(['orders']);
 
-        // حتى طلب المشتل B السليم لا يُنشأ: إما كل الطلبات أو لا شيء
         $this->assertSame(0, Order::count());
     }
 

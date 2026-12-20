@@ -14,20 +14,10 @@ use Laravel\Sanctum\PersonalAccessToken;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
-/**
- * منطق الحسابات: التسجيل، الدخول، الخروج، الملف الشخصي، كلمة المرور.
- */
 class AuthService
 {
     private const DEFAULT_DEVICE_NAME = 'mobile-app';
 
-    /**
-     * إنشاء حساب جديد.
-     * - العميل: حسابه مفعّل فوراً ويحصل على Token.
-     * - مسؤول المشتل: يُنشأ حسابه ومشتله معاً، ويبقى غير مفعّل حتى يفعّله مدير النظام (بدون Token).
-     *
-     * @return array{user: User, token: ?string}
-     */
     public function register(array $data): array
     {
         $isManager = $data['account_type'] === RoleName::NurseryManager->value;
@@ -38,7 +28,7 @@ class AuthService
             $user = User::create([
                 'name' => $data['name'],
                 'email' => $data['email'],
-                'password_hash' => $data['password'], // يُشفَّر تلقائياً بسبب cast 'hashed'
+                'password_hash' => $data['password'],
                 'phone' => $data['phone'] ?? null,
                 'role_id' => $role->id,
                 'is_active' => ! $isManager,
@@ -70,11 +60,6 @@ class AuthService
         return ['user' => $user->load(['role', 'nursery']), 'token' => $token];
     }
 
-    /**
-     * تسجيل الدخول وإصدار Token جديد.
-     *
-     * @return array{user: User, token: string}
-     */
     public function login(string $email, string $password, ?string $deviceName = null): array
     {
         $user = User::where('email', $email)->first();
@@ -103,9 +88,6 @@ class AuthService
         return ['user' => $user->load(['role', 'nursery']), 'token' => $token];
     }
 
-    /**
-     * تسجيل الخروج: حذف الـ Token الحالي فقط (الأجهزة الأخرى تبقى مسجلة).
-     */
     public function logout(User $user): void
     {
         $token = $user->currentAccessToken();
@@ -122,10 +104,6 @@ class AuthService
         return $user->fresh(['role', 'nursery']);
     }
 
-    /**
-     * تغيير كلمة المرور بعد التحقق من الكلمة الحالية.
-     * بعد التغيير تُلغى كل الـ Tokens الأخرى (الأجهزة الأخرى تخرج) ويبقى الجهاز الحالي.
-     */
     public function changePassword(User $user, string $currentPassword, string $newPassword): void
     {
         if (! Hash::check($currentPassword, $user->password_hash)) {

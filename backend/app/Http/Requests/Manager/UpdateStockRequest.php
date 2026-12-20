@@ -5,9 +5,6 @@ namespace App\Http\Requests\Manager;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 
-/**
- * تعديل الكمية المتوفرة يدوياً (جرد، توريد جديد، تالف…)
- */
 class UpdateStockRequest extends FormRequest
 {
     public function authorize(): bool

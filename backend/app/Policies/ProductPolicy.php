@@ -6,10 +6,6 @@ use App\Models\Product;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
-/**
- * مسؤول المشتل يدير منتجات مشتله فقط.
- * منتج مشتل آخر يُعامل كأنه غير موجود (404) حتى لا نكشف وجوده.
- */
 class ProductPolicy
 {
     public function manage(User $user, Product $product): Response

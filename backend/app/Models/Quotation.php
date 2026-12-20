@@ -6,9 +6,6 @@ use App\Enums\QuotationStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/**
- * عرض سعر لطلب خاص
- */
 class Quotation extends Model
 {
     protected $fillable = [

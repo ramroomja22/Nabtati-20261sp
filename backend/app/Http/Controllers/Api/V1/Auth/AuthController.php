@@ -11,18 +11,12 @@ use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-/**
- * Use Cases: Register Account, Log In
- */
 class AuthController extends Controller
 {
     public function __construct(private readonly AuthService $authService)
     {
     }
 
-    /**
-     * POST /api/v1/auth/register
-     */
     public function register(RegisterRequest $request): JsonResponse
     {
         $result = $this->authService->register($request->validated());
@@ -38,9 +32,6 @@ class AuthController extends Controller
         ], $message);
     }
 
-    /**
-     * POST /api/v1/auth/login
-     */
     public function login(LoginRequest $request): JsonResponse
     {
         $result = $this->authService->login(
@@ -56,9 +47,6 @@ class AuthController extends Controller
         ], 'Logged in successfully.');
     }
 
-    /**
-     * POST /api/v1/auth/logout
-     */
     public function logout(Request $request): JsonResponse
     {
         $this->authService->logout($request->user());

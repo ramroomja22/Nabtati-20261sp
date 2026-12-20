@@ -7,14 +7,8 @@ use App\Models\SoilType;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
-/**
- * Use Case: Manage Product Data (موسوعة النباتات والتربة)
- * القراءة متاحة للجميع، والإضافة والتعديل والحذف لمدير النظام فقط.
- */
 class EncyclopediaService
 {
-    // ---------------- Plant Types ----------------
-
     public function listPlantTypes(array $filters): LengthAwarePaginator
     {
         return PlantType::query()
@@ -43,9 +37,6 @@ class EncyclopediaService
         return $plantType->fresh();
     }
 
-    /**
-     * لا يُحذف نوع نبات مرتبط بمنتجات في المشاتل (للحفاظ على صحة البيانات)
-     */
     public function deletePlantType(PlantType $plantType): void
     {
         if ($plantType->products()->exists()) {
@@ -54,8 +45,6 @@ class EncyclopediaService
 
         $plantType->delete();
     }
-
-    // ---------------- Soil Types ----------------
 
     public function listSoilTypes(array $filters): LengthAwarePaginator
     {

@@ -8,9 +8,6 @@ use App\Models\Product;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-/**
- * Use Case: Browse Nurseries (زائر بدون تسجيل دخول)
- */
 class BrowseNurseriesTest extends TestCase
 {
     use RefreshDatabase;
@@ -55,7 +52,6 @@ class BrowseNurseriesTest extends TestCase
 
     public function test_nurseries_are_sorted_by_distance_when_location_is_sent(): void
     {
-        // موقع المستخدم: 33.5000, 36.3000
         Nursery::factory()->create(['name' => 'Far', 'latitude' => 33.7000, 'longitude' => 36.5000]);
         Nursery::factory()->create(['name' => 'Near', 'latitude' => 33.5050, 'longitude' => 36.3050]);
 
@@ -66,7 +62,7 @@ class BrowseNurseriesTest extends TestCase
 
         $near = $response->json('data.0.distance_km');
         $this->assertGreaterThan(0.5, $near);
-        $this->assertLessThan(1.0, $near); // تقريباً 0.72 كم
+        $this->assertLessThan(1.0, $near);
     }
 
     public function test_location_requires_both_coordinates(): void
@@ -107,7 +103,7 @@ class BrowseNurseriesTest extends TestCase
         $nursery = Nursery::factory()->create();
         Product::factory()->count(2)->for($nursery)->create();
         Product::factory()->hidden()->for($nursery)->create();
-        Product::factory()->count(3)->create(); // مشتل آخر
+        Product::factory()->count(3)->create();
 
         $this->getJson("/api/v1/nurseries/{$nursery->id}/products?nursery_id=999")
             ->assertOk()

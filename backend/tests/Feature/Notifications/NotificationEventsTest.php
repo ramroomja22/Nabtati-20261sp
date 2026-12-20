@@ -19,10 +19,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
 use Tests\TestCase;
 
-/**
- * Module: Notifications - الأحداث (Events) تُنشئ الإشعارات الصحيحة للشخص الصحيح
- * (في الاختبارات تعمل الـ Queue بشكل متزامن: QUEUE_CONNECTION=sync)
- */
 class NotificationEventsTest extends TestCase
 {
     use RefreshDatabase;

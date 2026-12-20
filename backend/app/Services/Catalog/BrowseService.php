@@ -9,24 +9,14 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
-/**
- * Use Cases: Browse Nurseries, Browse Products, Search Products
- *
- * قاعدة الظهور: الزائر يرى فقط
- * - المشاتل المفعّلة (حساب مسؤولها مفعّل)
- * - المنتجات الظاهرة (is_active) من المشاتل المفعّلة
- */
 class BrowseService
 {
     private const PRODUCT_LIST_RELATIONS = ['nursery', 'category', 'plantType', 'soilType'];
-
-    // ================= المشاتل =================
 
     public function listNurseries(array $filters): LengthAwarePaginator
     {
         $query = Nursery::query()->active();
 
-        // ترتيب حسب القرب من موقع المستخدم (معادلة Haversine بالكيلومتر)
         if ($filters['latitude'] !== null && $filters['longitude'] !== null) {
             $query->select('nurseries.*')
                 ->selectRaw(
@@ -49,9 +39,6 @@ class BrowseService
             ->withQueryString();
     }
 
-    /**
-     * مشتل مفعّل فقط، وإلا 404
-     */
     public function findNursery(int $id): Nursery
     {
         return Nursery::query()
@@ -63,9 +50,6 @@ class BrowseService
             ->findOrFail($id);
     }
 
-    /**
-     * فئات المشتل مع عدد المنتجات الظاهرة في كل فئة
-     */
     public function nurseryCategories(Nursery $nursery): Collection
     {
         return $nursery->categories()
@@ -73,8 +57,6 @@ class BrowseService
             ->orderBy('name')
             ->get();
     }
-
-    // ================= المنتجات =================
 
     public function listProducts(array $filters): LengthAwarePaginator
     {
@@ -106,9 +88,6 @@ class BrowseService
         return $query->paginate($filters['per_page'])->withQueryString();
     }
 
-    /**
-     * منتج ظاهر فقط (ومن مشتل مفعّل)، وإلا 404
-     */
     public function findProduct(int $id): Product
     {
         return Product::query()

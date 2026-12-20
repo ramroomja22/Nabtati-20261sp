@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * نباتات الحديقة الشخصية: خاصة بصاحبها فقط
-     */
     public function up(): void
     {
         Schema::create('user_plants', function (Blueprint $table) {

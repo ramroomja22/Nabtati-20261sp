@@ -15,21 +15,10 @@ use App\Models\SoilType;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
-/**
- * بيانات تجريبية للتطوير فقط (لا تعمل على السيرفر الحقيقي).
- * كلمة مرور كل الحسابات التجريبية: password
- *
- * customer@nabtati.test   عميل
- * manager1@nabtati.test   مشتل الياسمين      (توصيل + ترتيب)          10 منتجات
- * manager2@nabtati.test   مشتل الربيع        (توصيل بدون ترتيب)       10 منتجات
- * manager3@nabtati.test   مشتل الورد الدمشقي (استلام فقط + ترتيب)     10 منتجات
- * manager4@nabtati.test   مشتل الزيزفون      (بانتظار التفعيل)          2 منتجان
- */
 class DemoSeeder extends Seeder
 {
     private const PASSWORD = 'password';
 
-    /** فئات كل مشتل */
     private const CATEGORIES = [
         'indoor' => 'نباتات داخلية',
         'outdoor' => 'نباتات خارجية',
@@ -37,7 +26,6 @@ class DemoSeeder extends Seeder
         'soil' => 'تربة',
     ];
 
-    /** تفاصيل الإنبات لكل نوع بذور (حسب اسم النبات في الموسوعة) */
     private const SEED_DETAILS = [
         'الريحان' => ['الربيع وبداية الصيف', 7, 'تُزرع على عمق نصف سنتيمتر وتُرطّب التربة باستمرار.', 'حرارة دافئة وإضاءة جيدة، مع تجنب إغراق التربة.'],
         'البندورة' => ['نهاية الشتاء والربيع', 8, 'تُزرع في صواني إنبات على عمق نصف سنتيمتر، وتُنقل للأرض بعد 6 أسابيع.', 'حرارة بين 20 و 25 درجة، وإضاءة قوية بعد الإنبات.'],
@@ -66,9 +54,6 @@ class DemoSeeder extends Seeder
         $this->createSampleNotifications();
     }
 
-    /**
-     * إشعارات ترحيبية تجريبية، ليرى فريق الفرونت شكل الإشعارات قبل وجود طلبات
-     */
     private function createSampleNotifications(): void
     {
         $samples = [
@@ -125,9 +110,6 @@ class DemoSeeder extends Seeder
         return Nursery::updateOrCreate(['manager_id' => $manager->id], $data['nursery']);
     }
 
-    /**
-     * $p = [فئة, نوع, اسم, سعر, كمية, نوع النبات, نوع التربة, كمية العبوة, وحدة العبوة, ظاهر؟]
-     */
     private function createProduct(Nursery $nursery, array $categories, array $p): void
     {
         [$categoryKey, $type, $name, $price, $stock, $plantName, $soilName, $packageAmount, $packageUnit, $isActive] = $p + [9 => true];
@@ -200,7 +182,7 @@ class DemoSeeder extends Seeder
                     ['indoor', $P, 'زنبق السلام', 30000, 12, 'زنبق السلام', null, null, null],
                     ['indoor', $P, 'مونستيرا', 55000, 6, 'المونستيرا', null, null, null],
                     ['outdoor', $P, 'ياسمين بلدي', 30000, 15, 'الياسمين', null, null, null],
-                    ['outdoor', $P, 'ورد جوري دمشقي', 35000, 0, 'الورد الجوري', null, null, null], // نفد من المخزون
+                    ['outdoor', $P, 'ورد جوري دمشقي', 35000, 0, 'الورد الجوري', null, null, null],
                     ['seeds', $S, 'بذور ريحان', 5000, 100, 'الريحان', null, 5, 'g'],
                     ['seeds', $S, 'بذور بندورة', 6000, 80, 'البندورة', null, 3, 'g'],
                     ['soil', $T, 'تربة زراعية عامة 10 لتر', 12000, 50, null, 'تربة زراعية عامة', 10, 'L'],
@@ -227,7 +209,7 @@ class DemoSeeder extends Seeder
                     ['indoor', $P, 'فيكس مطاط', 40000, 10, 'فيكس المطاط', null, null, null],
                     ['indoor', $P, 'نخيل أريكا', 60000, 5, 'نخيل الأريكا', null, null, null],
                     ['outdoor', $P, 'لافندر', 22000, 18, 'اللافندر', null, null, null],
-                    ['indoor', $P, 'سنسيفيريا صغيرة', 20000, 5, 'جلد النمر (سنسيفيريا)', null, null, null, false], // مخفي من المتجر
+                    ['indoor', $P, 'سنسيفيريا صغيرة', 20000, 5, 'جلد النمر (سنسيفيريا)', null, null, null, false],
                     ['seeds', $S, 'بذور نعناع', 5000, 90, 'النعناع', null, 2, 'g'],
                     ['seeds', $S, 'بذور خس', 4000, 70, 'الخس', null, 5, 'g'],
                     ['soil', $T, 'تربة صبار 5 لتر', 9000, 40, null, 'تربة الصبار والعصاريات', 5, 'L'],
@@ -264,7 +246,7 @@ class DemoSeeder extends Seeder
             [
                 'manager_email' => 'manager4@nabtati.test',
                 'manager_name' => 'خالد - مشتل الزيزفون',
-                'active' => false, // بانتظار تفعيل مدير النظام: لا يظهر للعملاء
+                'active' => false,
                 'nursery' => [
                     'name' => 'مشتل الزيزفون',
                     'address' => 'دمشق - ركن الدين',

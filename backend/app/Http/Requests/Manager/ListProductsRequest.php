@@ -6,9 +6,6 @@ use App\Enums\ProductType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/**
- * فلاتر منتجات المشتل: ?search=&product_type=&category_id=&is_active=&low_stock=&per_page=
- */
 class ListProductsRequest extends FormRequest
 {
     public function authorize(): bool

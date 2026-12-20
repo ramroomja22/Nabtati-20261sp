@@ -5,9 +5,6 @@ namespace Database\Factories;
 use App\Models\SoilType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/**
- * @extends Factory<SoilType>
- */
 class SoilTypeFactory extends Factory
 {
     public function definition(): array

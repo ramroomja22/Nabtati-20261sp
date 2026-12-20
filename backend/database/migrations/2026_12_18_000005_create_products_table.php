@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * منتجات المشاتل: كل منتج تابع لمشتل واحد
-     */
     public function up(): void
     {
         Schema::create('products', function (Blueprint $table) {

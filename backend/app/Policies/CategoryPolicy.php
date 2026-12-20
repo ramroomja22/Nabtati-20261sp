@@ -6,9 +6,6 @@ use App\Models\Category;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
-/**
- * مسؤول المشتل يدير فئات مشتله فقط (فئة مشتل آخر = 404).
- */
 class CategoryPolicy
 {
     public function update(User $user, Category $category): Response

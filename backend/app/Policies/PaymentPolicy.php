@@ -6,11 +6,6 @@ use App\Models\Payment;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
-/**
- * صورة إثبات الدفع لا يراها إلا:
- * - العميل صاحب الطلب
- * - مسؤول المشتل الذي يتبع له الطلب
- */
 class PaymentPolicy
 {
     public function viewProof(User $user, Payment $payment): Response

@@ -14,16 +14,12 @@ use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Gate;
 
-/**
- * Use Case: Manage Product Catalog (المنتجات)
- */
 class ProductController extends ManagerController
 {
     public function __construct(private readonly ProductService $service)
     {
     }
 
-    /** GET /api/v1/manager/products */
     public function index(ListProductsRequest $request): JsonResponse
     {
         $products = $this->service->list($this->nursery($request), $request->filters());
@@ -31,7 +27,6 @@ class ProductController extends ManagerController
         return ApiResponse::paginated($products, ProductResource::class);
     }
 
-    /** POST /api/v1/manager/products */
     public function store(StoreProductRequest $request): JsonResponse
     {
         $product = $this->service->create($this->nursery($request), $request->validated());
@@ -39,7 +34,6 @@ class ProductController extends ManagerController
         return ApiResponse::created(new ProductResource($product), 'Product created successfully.');
     }
 
-    /** GET /api/v1/manager/products/{product} */
     public function show(Product $product): JsonResponse
     {
         Gate::authorize('view', $product);
@@ -47,7 +41,6 @@ class ProductController extends ManagerController
         return ApiResponse::success(new ProductResource($this->service->details($product)));
     }
 
-    /** PUT /api/v1/manager/products/{product} */
     public function update(UpdateProductRequest $request, Product $product): JsonResponse
     {
         $product = $this->service->update($product, $request->validated());
@@ -55,7 +48,6 @@ class ProductController extends ManagerController
         return ApiResponse::success(new ProductResource($product), 'Product updated successfully.');
     }
 
-    /** DELETE /api/v1/manager/products/{product} */
     public function destroy(Product $product): JsonResponse
     {
         Gate::authorize('delete', $product);
@@ -70,7 +62,6 @@ class ProductController extends ManagerController
         );
     }
 
-    /** POST /api/v1/manager/products/{product}/image  (form-data: image) */
     public function uploadImage(UploadProductImageRequest $request, Product $product): JsonResponse
     {
         $product = $this->service->updateImage($product, $request->file('image'));
@@ -78,7 +69,6 @@ class ProductController extends ManagerController
         return ApiResponse::success(new ProductResource($product), 'Product image uploaded successfully.');
     }
 
-    /** PATCH /api/v1/manager/products/{product}/stock */
     public function updateStock(UpdateStockRequest $request, Product $product): JsonResponse
     {
         $product = $this->service->adjustStock(

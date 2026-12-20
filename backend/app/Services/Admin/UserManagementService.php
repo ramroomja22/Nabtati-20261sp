@@ -7,9 +7,6 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
-/**
- * Use Case: Manage Users (مدير النظام)
- */
 class UserManagementService
 {
     public function list(array $filters): LengthAwarePaginator
@@ -29,10 +26,6 @@ class UserManagementService
             ->withQueryString();
     }
 
-    /**
-     * تفعيل أو تعطيل حساب.
-     * عند التعطيل تُحذف كل الـ Tokens فيخرج المستخدم من كل أجهزته فوراً.
-     */
     public function setStatus(User $admin, User $target, bool $isActive): User
     {
         if ($admin->is($target)) {

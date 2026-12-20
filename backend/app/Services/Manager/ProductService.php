@@ -16,12 +16,8 @@ use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Throwable;
 
-/**
- * Use Case: Manage Product Catalog
- */
 class ProductService
 {
-    /** المنتج يُعتبر "كميته منخفضة" إذا كانت كميته 5 أو أقل */
     public const LOW_STOCK_THRESHOLD = 5;
 
     private const RELATIONS = ['category', 'plantType', 'soilType', 'seedDetail'];
@@ -45,9 +41,6 @@ class ProductService
         return $product->load(self::RELATIONS);
     }
 
-    /**
-     * إضافة منتج (مع تفاصيل البذور إن كان بذوراً) داخل Transaction واحدة
-     */
     public function create(Nursery $nursery, array $data): Product
     {
         $product = DB::transaction(function () use ($nursery, $data) {
@@ -80,13 +73,6 @@ class ProductService
         return $this->details($product->fresh());
     }
 
-    /**
-     * حذف منتج:
-     * - إذا ظهر في طلبات سابقة: لا يُحذف بل يُخفى (is_active = false) للحفاظ على سجل الطلبات.
-     * - غير ذلك: يُحذف هو وصورته.
-     *
-     * @return bool true إذا حُذف، false إذا أُخفي
-     */
     public function delete(Product $product): bool
     {
         $hasOrderHistory = $product->orderItems()->exists()
@@ -99,7 +85,7 @@ class ProductService
         }
 
         $imagePath = $product->image_path;
-        $product->delete(); // تفاصيل البذور تُحذف معه تلقائياً (cascade)
+        $product->delete();
 
         if ($imagePath) {
             Storage::disk('public')->delete($imagePath);
@@ -108,10 +94,6 @@ class ProductService
         return true;
     }
 
-    /**
-     * رفع صورة جديدة للمنتج وحذف القديمة.
-     * إذا فشل الحفظ في قاعدة البيانات نحذف الملف الجديد حتى لا يبقى ملف يتيم.
-     */
     public function updateImage(Product $product, UploadedFile $image): Product
     {
         $newPath = $image->store('products', 'public');
@@ -138,10 +120,6 @@ class ProductService
         return $this->details($product->fresh());
     }
 
-    /**
-     * تعديل الكمية يدوياً مع قفل السطر (lockForUpdate)،
-     * حتى لا يتعارض مع خصم مخزون طلب يُؤكَّد في نفس اللحظة.
-     */
     public function adjustStock(Product $product, int $quantity, User $by, ?string $note = null): Product
     {
         DB::transaction(function () use ($product, $quantity, $by, $note) {

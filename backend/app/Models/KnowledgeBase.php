@@ -6,9 +6,6 @@ use App\Enums\KnowledgeCategory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/**
- * مقالة في قاعدة معرفة المساعد (اسم الجدول مفرد: knowledge_base)
- */
 class KnowledgeBase extends Model
 {
     protected $table = 'knowledge_base';

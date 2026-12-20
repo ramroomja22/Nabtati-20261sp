@@ -13,10 +13,6 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
-/**
- * بيانات مشتركة لاختبارات الدفع:
- * طلب بانتظار التأكيد فيه: منتج A × 2 (المخزون 10) + منتج B × 1 (المخزون 3) = 60000 ل.س
- */
 abstract class PaymentTestCase extends TestCase
 {
     use RefreshDatabase;
@@ -44,7 +40,6 @@ abstract class PaymentTestCase extends TestCase
         $this->order = $this->makeOrder([$this->productA->id => 2, $this->productB->id => 1]);
     }
 
-    /** @param array<int, int> $items  product_id => quantity */
     protected function makeOrder(array $items, ?User $customer = null): Order
     {
         $order = Order::factory()->for($customer ?? $this->customer)->for($this->nursery)->create([

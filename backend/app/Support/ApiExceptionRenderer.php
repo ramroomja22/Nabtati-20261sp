@@ -14,10 +14,6 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Throwable;
 
-/**
- * يحوّل أي خطأ يحدث في مسارات الـ API إلى رد JSON موحد،
- * دون كشف أي تفاصيل داخلية (مسارات ملفات، استعلامات، أسماء Models).
- */
 class ApiExceptionRenderer
 {
     public static function render(Throwable $e): JsonResponse
@@ -43,7 +39,6 @@ class ApiExceptionRenderer
                 $e->getMessage() ?: 'You are not allowed to perform this action.', 403
             ),
 
-            // يشمل أيضاً ModelNotFoundException (مثلاً طلب برقم غير موجود)
             $e instanceof NotFoundHttpException => ApiResponse::error(
                 'The requested resource was not found.', 404
             ),
@@ -67,7 +62,6 @@ class ApiExceptionRenderer
 
     private static function serverError(Throwable $e): JsonResponse
     {
-        // في وضع التطوير فقط نُظهر سبب الخطأ لتسهيل الإصلاح
         $errors = config('app.debug')
             ? ['debug' => [$e->getMessage().' in '.basename($e->getFile()).':'.$e->getLine()]]
             : null;

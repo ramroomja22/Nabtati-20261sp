@@ -12,9 +12,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Gate;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
-/**
- * Use Case: Review Payment Proof (مسؤول المشتل)
- */
 class PaymentReviewController extends ManagerController
 {
     public function __construct(
@@ -23,7 +20,6 @@ class PaymentReviewController extends ManagerController
     ) {
     }
 
-    /** POST /api/v1/manager/orders/{order}/payments/{payment}/confirm */
     public function confirm(Order $order, Payment $payment): JsonResponse
     {
         $this->authorizePayment($order, $payment);
@@ -36,7 +32,6 @@ class PaymentReviewController extends ManagerController
         );
     }
 
-    /** POST /api/v1/manager/orders/{order}/payments/{payment}/request-resubmit */
     public function requestResubmit(Order $order, Payment $payment): JsonResponse
     {
         $this->authorizePayment($order, $payment);
@@ -49,9 +44,6 @@ class PaymentReviewController extends ManagerController
         );
     }
 
-    /**
-     * الطلب يجب أن يكون من مشتل المسؤول، والدفعة يجب أن تتبع هذا الطلب نفسه
-     */
     private function authorizePayment(Order $order, Payment $payment): void
     {
         Gate::authorize('manage', $order);

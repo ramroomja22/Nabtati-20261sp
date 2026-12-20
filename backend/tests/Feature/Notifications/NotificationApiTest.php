@@ -8,9 +8,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
-/**
- * Module: Notifications - عرض الإشعارات وقراءتها
- */
 class NotificationApiTest extends TestCase
 {
     use RefreshDatabase;
@@ -32,7 +29,7 @@ class NotificationApiTest extends TestCase
     {
         Notification::factory()->for($this->user)->create(['message' => 'old']);
         Notification::factory()->for($this->user)->create(['message' => 'new']);
-        Notification::factory()->count(3)->create(); // لمستخدمين آخرين
+        Notification::factory()->count(3)->create();
         Sanctum::actingAs($this->user);
 
         $this->getJson('/api/v1/notifications')

@@ -7,11 +7,6 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
-/**
- * التحقق من بيانات إنشاء حساب جديد.
- * account_type: customer أو nursery_manager
- * مسؤول المشتل يرسل بيانات مشتله داخل الحقل nursery.
- */
 class RegisterRequest extends FormRequest
 {
     public function authorize(): bool
@@ -37,7 +32,6 @@ class RegisterRequest extends FormRequest
             'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
             'phone' => [$isManager ? 'required' : 'nullable', 'string', 'regex:/^[0-9+\s-]{7,20}$/'],
 
-            // بيانات المشتل: مطلوبة فقط لمسؤول المشتل
             'nursery' => [$isManager ? 'required' : 'prohibited', 'array'],
             'nursery.name' => ['required_if:account_type,nursery_manager', 'string', 'max:255'],
             'nursery.address' => ['required_if:account_type,nursery_manager', 'string', 'max:500'],

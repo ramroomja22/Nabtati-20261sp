@@ -6,13 +6,6 @@ use App\Enums\ProductType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/**
- * إضافة منتج للمشتل.
- * - نبات أو بذور: يجب ربطه بنوع نبات من الموسوعة (plant_type_id)
- * - تربة: يجب ربطه بنوع تربة (soil_type_id)
- * - بذور: يجب إرسال تفاصيل الإنبات (seed_details)
- * الصورة تُرفع بطلب منفصل: POST /manager/products/{id}/image
- */
 class StoreProductRequest extends FormRequest
 {
     public function authorize(): bool
@@ -35,16 +28,12 @@ class StoreProductRequest extends FormRequest
         ];
     }
 
-    /**
-     * قواعد الارتباط بالفئة والموسوعة وتفاصيل البذور (مشتركة مع التعديل)
-     */
     protected function relationRules(?ProductType $type = null, bool $partial = false): array
     {
         $type ??= ProductType::tryFrom((string) $this->input('product_type'));
         $required = $partial ? ['sometimes', 'required'] : ['required'];
 
         return [
-            // الفئة يجب أن تكون من فئات نفس المشتل
             'category_id' => ['nullable', 'integer',
                 Rule::exists('categories', 'id')->where('nursery_id', $this->user()->nursery?->id)],
 

@@ -11,16 +11,12 @@ use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Gate;
 
-/**
- * Use Case: Manage Customer Orders (مسؤول المشتل)
- */
 class OrderController extends ManagerController
 {
     public function __construct(private readonly ManagerOrderService $orders)
     {
     }
 
-    /** GET /api/v1/manager/orders */
     public function index(ListOrdersRequest $request): JsonResponse
     {
         $orders = $this->orders->list($this->nursery($request), $request->filters());
@@ -28,7 +24,6 @@ class OrderController extends ManagerController
         return ApiResponse::paginated($orders, OrderResource::class);
     }
 
-    /** GET /api/v1/manager/orders/{order} */
     public function show(Order $order): JsonResponse
     {
         Gate::authorize('manage', $order);

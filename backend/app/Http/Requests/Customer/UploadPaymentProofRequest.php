@@ -5,10 +5,6 @@ namespace App\Http\Requests\Customer;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 
-/**
- * رفع صورة إثبات التحويل: form-data بحقل اسمه proof
- * (صورة jpg أو png أو webp، حتى 5MB)
- */
 class UploadPaymentProofRequest extends FormRequest
 {
     public function authorize(): bool

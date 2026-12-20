@@ -9,9 +9,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
-/**
- * Use Case: Manage Nurseries
- */
 class ManageNurseriesTest extends TestCase
 {
     use RefreshDatabase;

@@ -11,13 +11,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Laravel\Sanctum\HasApiTokens;
 
-/**
- * المستخدم: عميل أو مسؤول مشتل أو مدير نظام (حسب role_id).
- * كلمة المرور محفوظة في عمود password_hash كما في الـ ERD.
- */
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory;
 
     protected $fillable = [
@@ -32,9 +27,6 @@ class User extends Authenticatable
         'default_delivery_address',
     ];
 
-    /**
-     * حقول لا تظهر أبداً في أي رد JSON
-     */
     protected $hidden = [
         'password_hash',
     ];
@@ -42,7 +34,6 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            // أي قيمة تُوضع في password_hash تُشفّر تلقائياً (bcrypt)
             'password_hash' => 'hashed',
             'is_active' => 'boolean',
             'default_latitude' => 'decimal:6',
@@ -50,9 +41,6 @@ class User extends Authenticatable
         ];
     }
 
-    /**
-     * نخبر Laravel أن عمود كلمة المرور اسمه password_hash وليس password
-     */
     public function getAuthPasswordName()
     {
         return 'password_hash';
@@ -62,8 +50,6 @@ class User extends Authenticatable
     {
         return $this->password_hash;
     }
-
-    // ---------------- الأدوار ----------------
 
     public function hasRole(RoleName $role): bool
     {
@@ -85,14 +71,11 @@ class User extends Authenticatable
         return $this->hasRole(RoleName::Customer);
     }
 
-    // ---------------- العلاقات ----------------
-
     public function role(): BelongsTo
     {
         return $this->belongsTo(Role::class);
     }
 
-    /** المشتل الذي يديره (لمسؤول المشتل فقط) */
     public function nursery(): HasOne
     {
         return $this->hasOne(Nursery::class, 'manager_id');
@@ -128,7 +111,6 @@ class User extends Authenticatable
         return $this->hasMany(Notification::class);
     }
 
-    /** مقالات قاعدة المعرفة التي كتبها (لمدير النظام فقط) */
     public function knowledgeBaseEntries(): HasMany
     {
         return $this->hasMany(KnowledgeBase::class, 'admin_id');

@@ -9,9 +9,6 @@ use App\Models\Payment;
 use App\Models\User;
 use Laravel\Sanctum\Sanctum;
 
-/**
- * Use Case: Manage Orders (عرض الطلبات وتفاصيلها وإلغاؤها)
- */
 class CustomerOrdersTest extends CheckoutTestCase
 {
     private function orderFor(User $customer, OrderStatus $status = OrderStatus::PendingConfirmation): Order

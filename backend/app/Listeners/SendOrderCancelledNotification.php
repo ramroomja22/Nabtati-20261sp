@@ -8,9 +8,6 @@ use App\Listeners\Concerns\LogsFailedNotification;
 use App\Services\Notifications\NotificationService;
 use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
 
-/**
- * إشعار مسؤول المشتل بأن العميل ألغى طلبه.
- */
 class SendOrderCancelledNotification implements ShouldQueueAfterCommit
 {
     use LogsFailedNotification;

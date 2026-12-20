@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * تفاصيل البذور: علاقة 1 إلى 1 مع المنتج (product_id هو المفتاح الأساسي)
-     */
     public function up(): void
     {
         Schema::create('seed_details', function (Blueprint $table) {

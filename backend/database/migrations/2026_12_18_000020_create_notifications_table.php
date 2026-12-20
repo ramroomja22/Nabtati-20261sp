@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * إشعارات المستخدمين داخل التطبيق
-     */
     public function up(): void
     {
         Schema::create('notifications', function (Blueprint $table) {

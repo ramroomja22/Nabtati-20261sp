@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * سجل عمليات العناية المنفذة
-     */
     public function up(): void
     {
         Schema::create('care_logs', function (Blueprint $table) {

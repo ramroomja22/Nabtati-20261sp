@@ -8,11 +8,6 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-/**
- * بيانات مشتركة لاختبارات الطلبات:
- * - مشتل A: توصيل (5000 + 1000/كم) + خدمة ترتيب (15000)
- * - مشتل B: استلام فقط، بدون خدمة ترتيب
- */
 abstract class CheckoutTestCase extends TestCase
 {
     use RefreshDatabase;
@@ -27,7 +22,6 @@ abstract class CheckoutTestCase extends TestCase
 
     protected Product $productB;
 
-    /** موقع العميل (يبعد 2.33 كم عن مشتل A) */
     protected const CUSTOMER_LOCATION = [
         'delivery_address' => 'Damascus - Mezzeh',
         'delivery_latitude' => 33.5138,

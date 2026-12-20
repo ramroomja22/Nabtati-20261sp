@@ -7,10 +7,6 @@ use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
-/**
- * Use Case: Manage Nurseries (مدير النظام)
- * تفعيل المشتل = تفعيل حساب مسؤوله (users.is_active)
- */
 class NurseryManagementService
 {
     public function list(array $filters): LengthAwarePaginator
@@ -35,9 +31,6 @@ class NurseryManagementService
         return $nursery->load('manager')->loadCount(['products', 'orders']);
     }
 
-    /**
-     * تفعيل مشتل (يظهر للعملاء ويستطيع مسؤوله الدخول) أو تعطيله (يختفي ويخرج مسؤوله من كل الأجهزة).
-     */
     public function setStatus(User $admin, Nursery $nursery, bool $isActive): Nursery
     {
         $manager = $nursery->manager;

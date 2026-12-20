@@ -7,11 +7,6 @@ use App\Models\Nursery;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
-/**
- * أساس كل Controllers مسؤول المشتل.
- * المشتل يُؤخذ دائماً من حساب المستخدم المسجل (من الـ Token)،
- * ولا يُقبل أبداً رقم مشتل قادم من الطلب.
- */
 abstract class ManagerController extends Controller
 {
     protected function nursery(Request $request): Nursery

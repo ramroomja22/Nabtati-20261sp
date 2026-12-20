@@ -8,9 +8,6 @@ use App\Models\Nursery;
 use App\Models\Product;
 use Laravel\Sanctum\Sanctum;
 
-/**
- * Use Case: Review Payment Proof + خصم المخزون بأمان
- */
 class ReviewPaymentTest extends PaymentTestCase
 {
     private function confirmUrl(int $orderId, int $paymentId): string
@@ -28,15 +25,14 @@ class ReviewPaymentTest extends PaymentTestCase
             ->assertJsonPath('data.status', 'confirmed')
             ->assertJsonPath('data.payments.0.status', 'confirmed');
 
-        $this->assertSame(8, $this->productA->fresh()->stock_quantity);  // 10 - 2
-        $this->assertSame(2, $this->productB->fresh()->stock_quantity);  // 3 - 1
+        $this->assertSame(8, $this->productA->fresh()->stock_quantity);
+        $this->assertSame(2, $this->productB->fresh()->stock_quantity);
 
         $payment->refresh();
         $this->assertSame(PaymentStatus::Confirmed, $payment->status);
         $this->assertSame($this->nursery->manager_id, $payment->reviewed_by);
         $this->assertNotNull($payment->reviewed_at);
 
-        // العميل يصله إشعاران: تأكيد الدفع + تغيّر حالة الطلب
         $this->assertSame(2, $this->customer->notifications()->count());
     }
 
@@ -62,7 +58,6 @@ class ReviewPaymentTest extends PaymentTestCase
             ->assertStatus(409)
             ->assertJsonPath('success', false);
 
-        // لا شيء تغيّر: لا خصم جزئي، والطلب والدفعة كما هما
         $this->assertSame(10, $this->productA->fresh()->stock_quantity);
         $this->assertSame(OrderStatus::PendingConfirmation, $this->order->fresh()->status);
         $this->assertSame(PaymentStatus::PendingReview, $payment->fresh()->status);
@@ -70,7 +65,6 @@ class ReviewPaymentTest extends PaymentTestCase
 
     public function test_two_orders_cannot_sell_more_than_the_available_stock(): void
     {
-        // المتوفر من B ثلاث قطع، وطلبان يريد كل منهما قطعتين
         $first = $this->makeOrder([$this->productB->id => 2]);
         $second = $this->makeOrder([$this->productB->id => 2]);
         $firstPayment = $this->makePayment($first);
@@ -80,7 +74,7 @@ class ReviewPaymentTest extends PaymentTestCase
         $this->postJson($this->confirmUrl($first->id, $firstPayment->id))->assertOk();
         $this->postJson($this->confirmUrl($second->id, $secondPayment->id))->assertStatus(409);
 
-        $this->assertSame(1, $this->productB->fresh()->stock_quantity); // لم يصبح سالباً
+        $this->assertSame(1, $this->productB->fresh()->stock_quantity);
         $this->assertSame(OrderStatus::PendingConfirmation, $second->fresh()->status);
     }
 

@@ -6,10 +6,6 @@ use App\Models\Nursery;
 use App\Models\Order;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
-/**
- * Use Case: Manage Customer Orders (مسؤول المشتل)
- * المسؤول يرى طلبات مشتله فقط.
- */
 class ManagerOrderService
 {
     public const DETAIL_RELATIONS = ['user', 'nursery', 'items.product', 'payments'];

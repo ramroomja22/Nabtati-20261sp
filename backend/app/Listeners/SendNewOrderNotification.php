@@ -8,10 +8,6 @@ use App\Listeners\Concerns\LogsFailedNotification;
 use App\Services\Notifications\NotificationService;
 use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
 
-/**
- * إشعار مسؤول المشتل بطلب جديد.
- * يعمل في الـ Queue، وبعد نجاح حفظ الطلب في قاعدة البيانات فقط (AfterCommit).
- */
 class SendNewOrderNotification implements ShouldQueueAfterCommit
 {
     use LogsFailedNotification;

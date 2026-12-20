@@ -10,9 +10,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-/**
- * منتج تابع لمشتل واحد (نبات أو بذور أو تربة)
- */
 class Product extends Model
 {
     use HasFactory;
@@ -74,11 +71,6 @@ class Product extends Model
         return $this->hasMany(OrderItem::class);
     }
 
-    /**
-     * المنتجات التي يراها العملاء والزوار فقط:
-     * المنتج ظاهر (is_active) ومشتله مفعّل (حساب مسؤوله مفعّل).
-     * الاستخدام: Product::visible()->get()
-     */
     public function scopeVisible(Builder $query): Builder
     {
         return $query

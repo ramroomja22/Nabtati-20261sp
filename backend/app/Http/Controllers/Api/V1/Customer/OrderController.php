@@ -14,9 +14,6 @@ use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Gate;
 
-/**
- * Use Case: Manage Orders (العميل)
- */
 class OrderController extends Controller
 {
     public function __construct(
@@ -25,7 +22,6 @@ class OrderController extends Controller
     ) {
     }
 
-    /** POST /api/v1/orders  (إتمام الطلب: طلب مستقل لكل مشتل) */
     public function store(CheckoutRequest $request): JsonResponse
     {
         $orders = $this->checkout->place($request->user(), $request->validated());
@@ -40,7 +36,6 @@ class OrderController extends Controller
         );
     }
 
-    /** GET /api/v1/orders */
     public function index(ListOrdersRequest $request): JsonResponse
     {
         $orders = $this->orders->list(
@@ -52,7 +47,6 @@ class OrderController extends Controller
         return ApiResponse::paginated($orders, OrderResource::class);
     }
 
-    /** GET /api/v1/orders/{order} */
     public function show(Order $order): JsonResponse
     {
         Gate::authorize('view', $order);
@@ -60,7 +54,6 @@ class OrderController extends Controller
         return ApiResponse::success(new OrderDetailResource($this->orders->details($order)));
     }
 
-    /** POST /api/v1/orders/{order}/cancel */
     public function cancel(Order $order): JsonResponse
     {
         Gate::authorize('cancel', $order);

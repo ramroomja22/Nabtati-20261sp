@@ -8,14 +8,11 @@ use App\Models\Order;
 use App\Models\User;
 use Laravel\Sanctum\Sanctum;
 
-/**
- * Use Case: Manage Customer Orders (العرض)
- */
 class ManagerOrdersTest extends PaymentTestCase
 {
     public function test_manager_lists_only_own_nursery_orders_with_customer_info(): void
     {
-        Order::factory()->count(2)->create(); // طلبات مشاتل أخرى
+        Order::factory()->count(2)->create();
         Sanctum::actingAs($this->nursery->manager);
 
         $this->getJson('/api/v1/manager/orders')

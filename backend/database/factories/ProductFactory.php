@@ -9,9 +9,6 @@ use App\Models\Product;
 use App\Models\SoilType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/**
- * @extends Factory<Product>
- */
 class ProductFactory extends Factory
 {
     public function definition(): array

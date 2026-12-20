@@ -6,9 +6,6 @@ use App\Enums\MessageSender;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/**
- * رسالة داخل محادثة
- */
 class Message extends Model
 {
     protected $fillable = [

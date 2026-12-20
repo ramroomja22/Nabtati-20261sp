@@ -7,9 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-/**
- * فئة منتجات خاصة بمشتل واحد
- */
 class Category extends Model
 {
     use HasFactory;

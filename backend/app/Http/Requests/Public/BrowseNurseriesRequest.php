@@ -4,11 +4,6 @@ namespace App\Http\Requests\Public;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-/**
- * فلاتر تصفح المشاتل:
- * ?search=&delivery=1&arrangement=1&latitude=&longitude=&per_page=
- * إذا أُرسل موقع المستخدم (latitude + longitude) تُرتب المشاتل من الأقرب للأبعد.
- */
 class BrowseNurseriesRequest extends FormRequest
 {
     public function authorize(): bool

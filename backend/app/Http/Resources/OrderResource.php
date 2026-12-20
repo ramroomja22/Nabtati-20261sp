@@ -7,11 +7,6 @@ use App\Enums\ReceiveType;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/**
- * ملخص الطلب (في القوائم)
- *
- * @mixin \App\Models\Order
- */
 class OrderResource extends JsonResource
 {
     public function toArray(Request $request): array

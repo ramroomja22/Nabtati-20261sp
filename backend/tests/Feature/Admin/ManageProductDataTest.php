@@ -10,9 +10,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
-/**
- * Use Case: Manage Product Data (الموسوعة) + عرضها للجميع
- */
 class ManageProductDataTest extends TestCase
 {
     use RefreshDatabase;
@@ -34,8 +31,6 @@ class ManageProductDataTest extends TestCase
             'care_level' => 'easy',
         ], $overrides);
     }
-
-    // ---------------- القراءة العامة ----------------
 
     public function test_guest_can_list_and_filter_plant_types(): void
     {
@@ -63,8 +58,6 @@ class ManageProductDataTest extends TestCase
         $this->getJson("/api/v1/soil-types/{$soil->id}")->assertOk()->assertJsonPath('data.name', $soil->name);
         $this->getJson('/api/v1/soil-types')->assertOk()->assertJsonCount(1, 'data');
     }
-
-    // ---------------- إدارة أنواع النباتات ----------------
 
     public function test_only_admin_can_create_plant_type(): void
     {
@@ -128,8 +121,6 @@ class ManageProductDataTest extends TestCase
 
         $this->assertDatabaseHas('plant_types', ['id' => $product->plant_type_id]);
     }
-
-    // ---------------- إدارة أنواع التربة ----------------
 
     public function test_admin_can_create_update_and_delete_soil_type(): void
     {

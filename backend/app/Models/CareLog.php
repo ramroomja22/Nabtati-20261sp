@@ -6,9 +6,6 @@ use App\Enums\CareType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/**
- * عملية عناية منفذة
- */
 class CareLog extends Model
 {
     protected $fillable = [

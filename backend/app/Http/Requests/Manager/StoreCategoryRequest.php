@@ -5,9 +5,6 @@ namespace App\Http\Requests\Manager;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/**
- * اسم الفئة لا يتكرر داخل نفس المشتل (ويمكن أن يتكرر بين مشاتل مختلفة)
- */
 class StoreCategoryRequest extends FormRequest
 {
     public function authorize(): bool

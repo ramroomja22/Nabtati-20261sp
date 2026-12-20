@@ -4,9 +4,6 @@ namespace App\Http\Requests\Admin;
 
 use Illuminate\Validation\Rule;
 
-/**
- * نفس قواعد الإضافة، لكن كل الحقول اختيارية (يُعدَّل فقط ما يُرسل)
- */
 class UpdatePlantTypeRequest extends StorePlantTypeRequest
 {
     public function rules(): array

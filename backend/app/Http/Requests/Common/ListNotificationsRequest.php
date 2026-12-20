@@ -4,9 +4,6 @@ namespace App\Http\Requests\Common;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-/**
- * ?unread=1&per_page=
- */
 class ListNotificationsRequest extends FormRequest
 {
     public function authorize(): bool

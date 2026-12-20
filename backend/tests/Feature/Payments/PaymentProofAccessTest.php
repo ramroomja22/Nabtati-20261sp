@@ -6,9 +6,6 @@ use App\Models\Nursery;
 use App\Models\User;
 use Laravel\Sanctum\Sanctum;
 
-/**
- * صورة إثبات الدفع محمية: لصاحب الطلب ولمسؤول مشتله فقط
- */
 class PaymentProofAccessTest extends PaymentTestCase
 {
     public function test_proof_is_visible_to_the_customer_and_the_nursery_manager_only(): void

@@ -6,9 +6,6 @@ use App\Models\Notification;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
-/**
- * كل مستخدم يرى ويعدّل إشعاراته فقط (إشعار غيره = 404)
- */
 class NotificationPolicy
 {
     public function update(User $user, Notification $notification): Response

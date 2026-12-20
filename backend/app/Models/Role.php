@@ -6,9 +6,6 @@ use App\Enums\RoleName;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-/**
- * الأدوار: customer, nursery_manager, admin
- */
 class Role extends Model
 {
     protected $fillable = [

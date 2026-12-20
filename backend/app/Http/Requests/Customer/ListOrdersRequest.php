@@ -6,9 +6,6 @@ use App\Enums\OrderStatus;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/**
- * ?status=&per_page=
- */
 class ListOrdersRequest extends FormRequest
 {
     public function authorize(): bool

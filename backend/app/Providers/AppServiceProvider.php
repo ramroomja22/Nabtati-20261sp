@@ -20,11 +20,6 @@ class AppServiceProvider extends ServiceProvider
         $this->configureRateLimiting();
     }
 
-    /**
-     * ملفات سجل منفصلة لكل مجال مهم، في storage/logs
-     * كل ملف يُنشأ يومياً ويُحفظ 30 يوماً. مثال الاستخدام:
-     *   Log::channel('orders')->info('Order created', ['order_id' => 5]);
-     */
     private function registerLogChannels(): void
     {
         foreach (['security', 'orders', 'payments', 'ai'] as $channel) {
@@ -38,12 +33,6 @@ class AppServiceProvider extends ServiceProvider
         }
     }
 
-    /**
-     * حدود عدد الطلبات في الدقيقة:
-     * - api:   الحد العام لكل الـ API (60 طلباً لكل مستخدم أو عنوان IP)
-     * - login: محاولات الدخول والتسجيل (5 لكل بريد + IP) لمنع تخمين كلمات المرور
-     * - ai:    المساعد الذكي وتقييم الصور (10 لكل مستخدم)
-     */
     private function configureRateLimiting(): void
     {
         RateLimiter::for('api', function (Request $request) {

@@ -10,16 +10,12 @@ use App\Services\Payments\PaymentService;
 use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 
-/**
- * Use Case: Upload Payment Proof (العميل)
- */
 class PaymentController extends Controller
 {
     public function __construct(private readonly PaymentService $payments)
     {
     }
 
-    /** POST /api/v1/orders/{order}/payments  (form-data: proof) */
     public function store(UploadPaymentProofRequest $request, Order $order): JsonResponse
     {
         $payment = $this->payments->submitForOrder($order, $request->file('proof'));

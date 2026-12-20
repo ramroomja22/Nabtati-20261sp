@@ -9,9 +9,6 @@ use App\Listeners\Concerns\LogsFailedNotification;
 use App\Services\Notifications\NotificationService;
 use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
 
-/**
- * إشعار العميل بنتيجة مراجعة إثبات الدفع (مؤكد، أو يجب إعادة الرفع).
- */
 class SendPaymentReviewedNotification implements ShouldQueueAfterCommit
 {
     use LogsFailedNotification;

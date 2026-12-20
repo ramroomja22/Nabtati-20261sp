@@ -6,9 +6,6 @@ use App\Models\Nursery;
 use App\Services\Orders\DeliveryFeeCalculator;
 use Tests\TestCase;
 
-/**
- * حساب المسافة (Haversine) ورسوم التوصيل
- */
 class DeliveryFeeCalculatorTest extends TestCase
 {
     private DeliveryFeeCalculator $calculator;
@@ -21,7 +18,6 @@ class DeliveryFeeCalculatorTest extends TestCase
 
     public function test_distance_between_two_points_in_damascus(): void
     {
-        // المزة (موقع العميلة التجريبية) -> مشتل الياسمين
         $distance = $this->calculator->distanceKm(33.5138, 36.2765, 33.5030, 36.2550);
 
         $this->assertEqualsWithDelta(2.33, $distance, 0.01);
@@ -36,7 +32,7 @@ class DeliveryFeeCalculatorTest extends TestCase
     {
         $nursery = new Nursery(['delivery_base_fee' => 5000, 'delivery_fee_per_km' => 1000]);
 
-        $this->assertSame(7400.0, $this->calculator->feeForDistance($nursery, 2.33)); // 7330 -> 7400
+        $this->assertSame(7400.0, $this->calculator->feeForDistance($nursery, 2.33));
         $this->assertSame(5000.0, $this->calculator->feeForDistance($nursery, 0.0));
         $this->assertSame(15000.0, $this->calculator->feeForDistance($nursery, 10.0));
     }

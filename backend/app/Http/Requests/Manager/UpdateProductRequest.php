@@ -5,14 +5,8 @@ namespace App\Http\Requests\Manager;
 use App\Models\Product;
 use Illuminate\Support\Facades\Gate;
 
-/**
- * تعديل منتج: كل الحقول اختيارية، ونوع المنتج لا يتغير بعد إنشائه.
- */
 class UpdateProductRequest extends StoreProductRequest
 {
-    /**
-     * نتحقق من ملكية المنتج قبل التحقق من البيانات (منتج مشتل آخر = 404)
-     */
     public function authorize(): bool
     {
         Gate::authorize('update', $this->product());

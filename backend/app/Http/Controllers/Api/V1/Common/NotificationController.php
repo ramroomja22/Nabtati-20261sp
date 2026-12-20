@@ -12,16 +12,12 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
-/**
- * Module: Notifications (لكل المستخدمين المسجلين: عميل، مسؤول مشتل، مدير نظام)
- */
 class NotificationController extends Controller
 {
     public function __construct(private readonly NotificationService $service)
     {
     }
 
-    /** GET /api/v1/notifications?unread=1 */
     public function index(ListNotificationsRequest $request): JsonResponse
     {
         $notifications = $this->service->list(
@@ -33,13 +29,11 @@ class NotificationController extends Controller
         return ApiResponse::paginated($notifications, NotificationResource::class);
     }
 
-    /** GET /api/v1/notifications/unread-count */
     public function unreadCount(Request $request): JsonResponse
     {
         return ApiResponse::success(['unread_count' => $this->service->unreadCount($request->user())]);
     }
 
-    /** PATCH /api/v1/notifications/{notification}/read */
     public function markAsRead(Notification $notification): JsonResponse
     {
         Gate::authorize('update', $notification);
@@ -50,7 +44,6 @@ class NotificationController extends Controller
         );
     }
 
-    /** PATCH /api/v1/notifications/read-all */
     public function markAllAsRead(Request $request): JsonResponse
     {
         $count = $this->service->markAllAsRead($request->user());

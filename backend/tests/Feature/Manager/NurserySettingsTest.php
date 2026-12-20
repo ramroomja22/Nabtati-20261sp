@@ -8,9 +8,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
-/**
- * Use Case: Manage Nursery Service Settings
- */
 class NurserySettingsTest extends TestCase
 {
     use RefreshDatabase;

@@ -5,9 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/**
- * تقييم حالة نبات من صورة
- */
 class PlantInspection extends Model
 {
     protected $fillable = [

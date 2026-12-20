@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * موسوعة أنواع التربة (يديرها مدير النظام)
-     */
     public function up(): void
     {
         Schema::create('soil_types', function (Blueprint $table) {

@@ -15,9 +15,6 @@ use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
-/**
- * Use Case: Manage Product Catalog (المنتجات)
- */
 class ProductCatalogTest extends TestCase
 {
     use RefreshDatabase;
@@ -42,8 +39,6 @@ class ProductCatalogTest extends TestCase
             'plant_type_id' => PlantType::factory()->create()->id,
         ], $overrides);
     }
-
-    // ---------------- الإضافة ----------------
 
     public function test_manager_can_create_plant_product(): void
     {
@@ -101,19 +96,15 @@ class ProductCatalogTest extends TestCase
 
     public function test_product_rules_depend_on_product_type(): void
     {
-        // نبات بدون نوع نبات
         $this->postJson('/api/v1/manager/products', $this->plantPayload(['plant_type_id' => null]))
             ->assertStatus(422)->assertJsonValidationErrors(['plant_type_id']);
 
-        // بذور بدون تفاصيل إنبات
         $this->postJson('/api/v1/manager/products', $this->plantPayload(['product_type' => 'seeds']))
             ->assertStatus(422)->assertJsonValidationErrors(['seed_details']);
 
-        // تربة بدون نوع تربة، ومعها نوع نبات (ممنوع)
         $this->postJson('/api/v1/manager/products', $this->plantPayload(['product_type' => 'soil']))
             ->assertStatus(422)->assertJsonValidationErrors(['soil_type_id', 'plant_type_id']);
 
-        // نبات مع تفاصيل بذور (ممنوع)
         $this->postJson('/api/v1/manager/products', $this->plantPayload(['seed_details' => ['planting_season' => 'x']]))
             ->assertStatus(422)->assertJsonValidationErrors(['seed_details']);
 
@@ -151,14 +142,12 @@ class ProductCatalogTest extends TestCase
         $this->assertSame(0, $otherNursery->products()->count());
     }
 
-    // ---------------- العرض والفلترة ----------------
-
     public function test_manager_lists_only_own_products_with_filters(): void
     {
         Product::factory()->count(2)->for($this->nursery)->create();
         Product::factory()->soil()->for($this->nursery)->create();
         Product::factory()->for($this->nursery)->create(['stock_quantity' => 2]);
-        Product::factory()->count(3)->create(); // مشتل آخر
+        Product::factory()->count(3)->create();
 
         $this->getJson('/api/v1/manager/products')->assertOk()->assertJsonCount(4, 'data');
         $this->getJson('/api/v1/manager/products?product_type=soil')->assertOk()->assertJsonCount(1, 'data');
@@ -177,8 +166,6 @@ class ProductCatalogTest extends TestCase
             ->assertJsonPath('data.id', $product->id)
             ->assertJsonPath('data.seed_details.germination_days', 5);
     }
-
-    // ---------------- التعديل ----------------
 
     public function test_manager_can_update_product_partially_but_not_its_type(): void
     {
@@ -206,8 +193,6 @@ class ProductCatalogTest extends TestCase
         $this->patchJson("/api/v1/manager/products/{$product->id}/stock", ['stock_quantity' => -1])
             ->assertStatus(422);
     }
-
-    // ---------------- الحذف ----------------
 
     public function test_unused_product_is_deleted(): void
     {
@@ -239,8 +224,6 @@ class ProductCatalogTest extends TestCase
 
         $this->assertDatabaseHas('products', ['id' => $product->id, 'is_active' => false]);
     }
-
-    // ---------------- الصور ----------------
 
     public function test_manager_can_upload_product_image_and_old_image_is_removed(): void
     {
@@ -278,8 +261,6 @@ class ProductCatalogTest extends TestCase
 
         $this->assertNull($product->fresh()->image_path);
     }
-
-    // ---------------- فصل المشاتل ----------------
 
     public function test_manager_cannot_access_another_nurserys_product(): void
     {

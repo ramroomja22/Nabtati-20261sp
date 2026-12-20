@@ -6,11 +6,6 @@ use App\Models\Order;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
-/**
- * - العميل: يرى ويلغي طلباته فقط.
- * - مسؤول المشتل: يدير طلبات مشتله فقط (الخطوة 11).
- * أي طلب لا يخص المستخدم = 404 (لا نكشف وجوده).
- */
 class OrderPolicy
 {
     public function view(User $user, Order $order): Response
@@ -25,7 +20,6 @@ class OrderPolicy
         return $this->ownsAsCustomer($user, $order) ? Response::allow() : $this->notFound();
     }
 
-    /** رفع إثبات دفع: صاحب الطلب فقط */
     public function pay(User $user, Order $order): Response
     {
         return $this->ownsAsCustomer($user, $order) ? Response::allow() : $this->notFound();

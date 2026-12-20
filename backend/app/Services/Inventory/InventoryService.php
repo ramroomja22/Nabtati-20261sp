@@ -10,21 +10,8 @@ use Illuminate\Support\Facades\Log;
 use LogicException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
-/**
- * Module: Sales & Inventory
- * كل تغيير في المخزون بسبب الطلبات يمر من هنا.
- *
- * الحماية من البيع المتزامن:
- * - تُقفل أسطر المنتجات بـ lockForUpdate داخل Transaction، فإذا حاول طلبان خصم نفس المنتج
- *   في نفس اللحظة، ينتظر الثاني حتى ينتهي الأول، ثم يرى الكمية الجديدة.
- * - الأسطر تُقفل دائماً بنفس الترتيب (حسب id) لتجنب الـ deadlock.
- */
 class InventoryService
 {
-    /**
-     * خصم كميات الطلب من المخزون (عند تأكيد الدفع).
-     * يجب أن تُستدعى داخل DB::transaction.
-     */
     public function deductForOrder(Order $order, User $by): void
     {
         $this->ensureInsideTransaction();
@@ -38,7 +25,6 @@ class InventoryService
             ->get()
             ->keyBy('id');
 
-        // 1) التحقق من كل المنتجات أولاً، قبل خصم أي شيء
         $shortages = [];
         foreach ($items as $item) {
             $product = $products->get($item->product_id);
@@ -59,7 +45,6 @@ class InventoryService
             );
         }
 
-        // 2) الخصم الفعلي (تحديث ذري: stock_quantity = stock_quantity - الكمية)
         foreach ($items as $item) {
             $product = $products->get($item->product_id);
             $before = $product->stock_quantity;
@@ -77,10 +62,6 @@ class InventoryService
         }
     }
 
-    /**
-     * إرجاع كميات الطلب للمخزون (عند إلغاء طلب بعد خصم مخزونه - الخطوة 11).
-     * يجب أن تُستدعى داخل DB::transaction.
-     */
     public function restockForOrder(Order $order, User $by): void
     {
         $this->ensureInsideTransaction();

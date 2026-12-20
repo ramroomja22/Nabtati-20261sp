@@ -4,9 +4,6 @@ namespace App\Http\Requests\Public;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-/**
- * فلاتر أنواع التربة: ?search=&per_page=
- */
 class ListSoilTypesRequest extends FormRequest
 {
     public function authorize(): bool

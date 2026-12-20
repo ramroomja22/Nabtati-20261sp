@@ -6,9 +6,6 @@ use App\Enums\PaymentStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/**
- * إثبات دفع لطلب عادي أو لطلب خاص
- */
 class Payment extends Model
 {
     protected $fillable = [

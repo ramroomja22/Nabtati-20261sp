@@ -5,9 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/**
- * تفاصيل البذور: علاقة 1 إلى 1 مع المنتج، والمفتاح الأساسي هو product_id
- */
 class SeedDetail extends Model
 {
     protected $primaryKey = 'product_id';

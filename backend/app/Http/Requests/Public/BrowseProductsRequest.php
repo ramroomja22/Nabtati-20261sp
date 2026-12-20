@@ -9,18 +9,6 @@ use App\Enums\SpaceSize;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/**
- * Use Cases: Browse Products + Search Products
- *
- * ?search=        بحث في اسم المنتج ووصفه واسم نوع النبات
- * &product_type=  plant | seeds | soil
- * &nursery_id=    &category_id=   &plant_type_id=
- * &min_price=     &max_price=
- * &in_stock=1     المتوفر فقط
- * &light_level=   &space_size=    &care_level=   (من الموسوعة)
- * &sort=          newest | price_asc | price_desc | name
- * &per_page=
- */
 class BrowseProductsRequest extends FormRequest
 {
     public const SORTS = ['newest', 'price_asc', 'price_desc', 'name'];

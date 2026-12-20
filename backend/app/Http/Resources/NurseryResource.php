@@ -5,12 +5,6 @@ namespace App\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/**
- * بيانات المشتل: يستخدمها مسؤول المشتل، وصفحة المشتل للعملاء.
- * بيانات المحفظة ظاهرة لأن العميل يحتاجها ليحوّل ثمن الطلب.
- *
- * @mixin \App\Models\Nursery
- */
 class NurseryResource extends JsonResource
 {
     public function toArray(Request $request): array
@@ -36,7 +30,7 @@ class NurseryResource extends JsonResource
                 'name' => $this->wallet_name,
                 'account' => $this->wallet_account,
             ],
-            // يظهر فقط عند إرسال موقع المستخدم في تصفح المشاتل
+
             'distance_km' => $this->when(
                 isset($this->resource->distance_km),
                 fn () => round((float) $this->resource->distance_km, 2)

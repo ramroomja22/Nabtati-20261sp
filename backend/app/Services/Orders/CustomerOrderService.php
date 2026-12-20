@@ -12,9 +12,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
-/**
- * Use Case: Manage Orders (جهة العميل): عرض الطلبات وتفاصيلها وإلغاؤها
- */
 class CustomerOrderService
 {
     public const DETAIL_RELATIONS = ['nursery', 'items.product', 'payments'];
@@ -35,14 +32,9 @@ class CustomerOrderService
         return $order->load(self::DETAIL_RELATIONS);
     }
 
-    /**
-     * العميل يلغي طلبه فقط وهو "بانتظار التأكيد"، وبشرط ألا يكون لديه إثبات دفع قيد المراجعة.
-     * في هذه المرحلة لم يُخصم المخزون بعد، فلا يوجد ما يُرجع.
-     */
     public function cancel(Order $order): Order
     {
         $order = DB::transaction(function () use ($order) {
-            // قفل سطر الطلب حتى لا يتزامن الإلغاء مع تأكيد المسؤول
             $locked = Order::whereKey($order->id)->lockForUpdate()->firstOrFail();
 
             if ($locked->status !== OrderStatus::PendingConfirmation) {

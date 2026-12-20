@@ -5,11 +5,6 @@ namespace App\Http\Resources\Admin;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/**
- * بيانات المشتل كما يراها مدير النظام (مع بيانات المسؤول وحالة التفعيل)
- *
- * @mixin \App\Models\Nursery
- */
 class AdminNurseryResource extends JsonResource
 {
     public function toArray(Request $request): array
@@ -24,7 +19,7 @@ class AdminNurseryResource extends JsonResource
             ],
             'phone' => $this->phone,
             'store_status' => $this->store_status?->value,
-            // المشتل مفعّل = حساب مسؤوله مفعّل
+
             'is_active' => (bool) $this->manager?->is_active,
             'services' => [
                 'delivery_available' => $this->delivery_service_available,

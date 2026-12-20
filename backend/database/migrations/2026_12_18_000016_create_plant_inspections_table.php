@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * تقييم حالة النبات من الصورة
-     */
     public function up(): void
     {
         Schema::create('plant_inspections', function (Blueprint $table) {

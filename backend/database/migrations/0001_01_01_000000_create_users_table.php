@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * جدول المستخدمين (كما في ERD) + جدول الجلسات الخاص بـ Laravel
-     */
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {

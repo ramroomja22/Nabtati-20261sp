@@ -9,9 +9,6 @@ use App\Models\SoilType;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-/**
- * Use Cases: Browse Products + Search Products (زائر بدون تسجيل دخول)
- */
 class BrowseProductsTest extends TestCase
 {
     use RefreshDatabase;

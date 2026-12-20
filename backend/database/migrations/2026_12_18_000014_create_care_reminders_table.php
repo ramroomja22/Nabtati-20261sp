@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * تذكيرات العناية بنباتات الحديقة
-     */
     public function up(): void
     {
         Schema::create('care_reminders', function (Blueprint $table) {

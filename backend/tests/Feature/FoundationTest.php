@@ -9,9 +9,6 @@ use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
-/**
- * اختبارات الأساس المشترك: شكل الرد، معالجة الأخطاء، الأدوار، الحساب المعطّل
- */
 class FoundationTest extends TestCase
 {
     use RefreshDatabase;
@@ -20,7 +17,6 @@ class FoundationTest extends TestCase
     {
         parent::setUp();
 
-        // مسار مؤقت داخل الاختبار فقط، لتجربة حماية مدير النظام
         Route::middleware(['api', 'auth:sanctum', 'active', 'role:admin'])
             ->get('/api/v1/__test/admin-only', fn () => ApiResponse::success(['ok' => true]));
     }

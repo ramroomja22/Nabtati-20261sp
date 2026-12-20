@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * إثباتات الدفع: لطلب عادي أو لطلب خاص (واحد منهما فقط)
-     */
     public function up(): void
     {
         Schema::create('payments', function (Blueprint $table) {

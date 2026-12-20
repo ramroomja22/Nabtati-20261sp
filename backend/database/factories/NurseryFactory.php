@@ -7,9 +7,6 @@ use App\Models\Nursery;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/**
- * @extends Factory<Nursery>
- */
 class NurseryFactory extends Factory
 {
     public function definition(): array
@@ -32,7 +29,6 @@ class NurseryFactory extends Factory
         ];
     }
 
-    /** مشتل بانتظار التفعيل (حساب مسؤوله غير مفعّل) */
     public function inactive(): static
     {
         return $this->state(fn () => [

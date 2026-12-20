@@ -4,9 +4,6 @@ namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-/**
- * فلاتر قائمة المشاتل لمدير النظام: ?search=&status=active|inactive&per_page=
- */
 class ListNurseriesRequest extends FormRequest
 {
     public function authorize(): bool

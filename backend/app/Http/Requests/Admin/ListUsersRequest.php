@@ -6,9 +6,6 @@ use App\Enums\RoleName;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/**
- * فلاتر قائمة المستخدمين: ?search=&role=&is_active=&per_page=
- */
 class ListUsersRequest extends FormRequest
 {
     public function authorize(): bool
@@ -26,7 +23,6 @@ class ListUsersRequest extends FormRequest
         ];
     }
 
-    /** الفلاتر بعد التحويل للأنواع الصحيحة */
     public function filters(): array
     {
         return [

@@ -8,9 +8,6 @@ use App\Enums\SpaceSize;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/**
- * فلاتر الموسوعة: ?search=&light_level=&space_size=&care_level=&per_page=
- */
 class ListPlantTypesRequest extends FormRequest
 {
     public function authorize(): bool

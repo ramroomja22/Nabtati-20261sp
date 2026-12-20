@@ -7,10 +7,6 @@ use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
-/**
- * حساب مدير النظام الأول.
- * البريد وكلمة المرور تُقرأ من ملف .env (ولا تُكتب داخل الكود).
- */
 class AdminSeeder extends Seeder
 {
     public function run(): void

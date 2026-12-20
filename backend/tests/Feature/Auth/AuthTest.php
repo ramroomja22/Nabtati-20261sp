@@ -9,9 +9,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
-/**
- * Use Cases: Register Account, Log In
- */
 class AuthTest extends TestCase
 {
     use RefreshDatabase;
@@ -54,8 +51,6 @@ class AuthTest extends TestCase
             ],
         ], $overrides);
     }
-
-    // ---------------- Register ----------------
 
     public function test_customer_can_register_and_receives_token(): void
     {
@@ -111,7 +106,6 @@ class AuthTest extends TestCase
             ->assertJsonPath('success', false)
             ->assertJsonValidationErrors(['account_type', 'name', 'email', 'password']);
 
-        // كلمة مرور ضعيفة + تأكيد غير مطابق + نوع حساب غير مسموح
         $this->postJson('/api/v1/auth/register', $this->customerPayload([
             'account_type' => 'admin',
             'password' => '123',
@@ -127,8 +121,6 @@ class AuthTest extends TestCase
             ->assertStatus(422)
             ->assertJsonValidationErrors(['email']);
     }
-
-    // ---------------- Login / Logout ----------------
 
     public function test_user_can_login_and_access_profile_with_token(): void
     {

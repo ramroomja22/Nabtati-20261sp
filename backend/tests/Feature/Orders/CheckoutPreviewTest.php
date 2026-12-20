@@ -7,9 +7,6 @@ use App\Models\Product;
 use App\Models\User;
 use Laravel\Sanctum\Sanctum;
 
-/**
- * معاينة السلة: التقسيم حسب المشتل، الرسوم، والمشاكل قبل الإتمام
- */
 class CheckoutPreviewTest extends CheckoutTestCase
 {
     public function test_only_customers_can_checkout(): void
@@ -47,7 +44,7 @@ class CheckoutPreviewTest extends CheckoutTestCase
         ]))->assertOk()->assertJsonPath('data.can_checkout', true);
 
         $orders = collect($response->json('data.orders'))->keyBy('nursery.id');
-        $this->assertEquals(7400, $orders[$this->nurseryA->id]['delivery_fee']); // 5000 + 1000 × 2.33 -> 7400
+        $this->assertEquals(7400, $orders[$this->nurseryA->id]['delivery_fee']);
         $this->assertEqualsWithDelta(2.33, $orders[$this->nurseryA->id]['distance_km'], 0.01);
         $this->assertEquals(57400, $orders[$this->nurseryA->id]['total_price']);
         $this->assertSame('pickup', $orders[$this->nurseryB->id]['receive_type']);
@@ -68,7 +65,7 @@ class CheckoutPreviewTest extends CheckoutTestCase
         $orders = collect($response->json('data.orders'))->keyBy('nursery.id');
         $this->assertEquals(15000, $orders[$this->nurseryA->id]['arrangement_fee']);
         $this->assertEquals(65000, $orders[$this->nurseryA->id]['total_price']);
-        $this->assertNotEmpty($orders[$this->nurseryB->id]['issues']); // المشتل B لا يقدّم خدمة الترتيب
+        $this->assertNotEmpty($orders[$this->nurseryB->id]['issues']);
     }
 
     public function test_problems_are_reported_before_checkout(): void
@@ -79,15 +76,15 @@ class CheckoutPreviewTest extends CheckoutTestCase
         $response = $this->postJson('/api/v1/checkout/preview', [
             'items' => [
                 ['product_id' => $this->productA->id, 'quantity' => 1],
-                ['product_id' => $this->productB->id, 'quantity' => 6], // المتوفر 5 فقط
+                ['product_id' => $this->productB->id, 'quantity' => 6],
             ],
-            'receive_type' => 'delivery', // المشتل B لا يوصّل
+            'receive_type' => 'delivery',
             ...self::CUSTOMER_LOCATION,
         ])->assertOk()->assertJsonPath('data.can_checkout', false);
 
         $orders = collect($response->json('data.orders'))->keyBy('nursery.id');
-        $this->assertCount(1, $orders[$this->nurseryA->id]['issues']); // مغلق
-        $this->assertCount(2, $orders[$this->nurseryB->id]['issues']); // الكمية + التوصيل
+        $this->assertCount(1, $orders[$this->nurseryA->id]['issues']);
+        $this->assertCount(2, $orders[$this->nurseryB->id]['issues']);
     }
 
     public function test_busy_store_gives_a_warning_but_allows_checkout(): void
@@ -137,7 +134,6 @@ class CheckoutPreviewTest extends CheckoutTestCase
         ])->assertStatus(422)
             ->assertJsonValidationErrors(['items.0.quantity', 'items.0.product_id']);
 
-        // توصيل بدون عنوان وموقع
         $this->postJson('/api/v1/checkout/preview', $this->cart(['receive_type' => 'delivery']))
             ->assertStatus(422)
             ->assertJsonValidationErrors(['delivery_address', 'delivery_latitude', 'delivery_longitude']);

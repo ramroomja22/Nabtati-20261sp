@@ -5,9 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/**
- * منتج داخل طلب، مع سعره وقت الطلب
- */
 class OrderItem extends Model
 {
     protected $fillable = [

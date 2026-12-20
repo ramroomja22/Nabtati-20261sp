@@ -13,19 +13,8 @@ use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Model;
 
-/**
- * Module: Notifications
- * المكان الوحيد الذي يُنشئ إشعارات في النظام، ويدير قراءتها.
- *
- * الإشعار يُحفظ في جدول notifications ويعرضه التطبيق.
- * (التذكيرات على الهاتف يجدولها التطبيق عبر Expo Notifications حسب next_date)
- */
 class NotificationService
 {
-    /**
-     * أسماء قصيرة ثابتة لنوع العنصر المرتبط بالإشعار (related_type)،
-     * يستخدمها التطبيق ليفتح الشاشة المناسبة عند الضغط على الإشعار.
-     */
     private const RELATED_TYPES = [
         Order::class => 'order',
         Payment::class => 'payment',
@@ -68,9 +57,6 @@ class NotificationService
         return $notification;
     }
 
-    /**
-     * @return int عدد الإشعارات التي عُلّمت كمقروءة
-     */
     public function markAllAsRead(User $user): int
     {
         return $user->notifications()->where('is_read', false)->update(['is_read' => true]);

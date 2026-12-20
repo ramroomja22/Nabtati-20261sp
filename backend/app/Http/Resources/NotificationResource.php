@@ -5,12 +5,6 @@ namespace App\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/**
- * إشعار داخل التطبيق.
- * related: العنصر المرتبط (مثلاً {"type": "order", "id": 12}) ليفتح التطبيق الشاشة المناسبة.
- *
- * @mixin \App\Models\Notification
- */
 class NotificationResource extends JsonResource
 {
     public function toArray(Request $request): array

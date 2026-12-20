@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * الطلبات الخاصة (ترتيب مناسبات، تنسيق حدائق، مساعدة بالزراعة)
-     */
     public function up(): void
     {
         Schema::create('special_requests', function (Blueprint $table) {
