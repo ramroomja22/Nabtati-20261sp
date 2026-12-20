@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\Admin\SoilTypeController as AdminSoilTypeControl
 use App\Http\Controllers\Api\V1\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\ProfileController;
+use App\Http\Controllers\Api\V1\Common\NotificationController;
 use App\Http\Controllers\Api\V1\Manager\CategoryController as ManagerCategoryController;
 use App\Http\Controllers\Api\V1\Manager\NurseryController as ManagerNurseryController;
 use App\Http\Controllers\Api\V1\Manager\ProductController as ManagerProductController;
@@ -65,6 +66,14 @@ Route::prefix('v1')->group(function () {
             Route::get('/me', [ProfileController::class, 'show']);
             Route::put('/me', [ProfileController::class, 'update']);
             Route::put('/me/password', [ProfileController::class, 'updatePassword']);
+        });
+
+        // ---------- الإشعارات (كل الأدوار) ----------
+        Route::prefix('notifications')->group(function () {
+            Route::get('/', [NotificationController::class, 'index']);
+            Route::get('/unread-count', [NotificationController::class, 'unreadCount']);
+            Route::patch('/read-all', [NotificationController::class, 'markAllAsRead']);
+            Route::patch('/{notification}/read', [NotificationController::class, 'markAsRead'])->whereNumber('notification');
         });
 
         // ---------- مدير النظام ----------

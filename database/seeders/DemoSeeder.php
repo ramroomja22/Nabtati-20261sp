@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\NotificationType;
 use App\Enums\ProductType;
 use App\Enums\RoleName;
 use App\Enums\StoreStatus;
@@ -59,6 +60,30 @@ class DemoSeeder extends Seeder
 
             foreach ($data['products'] as $product) {
                 $this->createProduct($nursery, $categories, $product);
+            }
+        }
+
+        $this->createSampleNotifications();
+    }
+
+    /**
+     * إشعارات ترحيبية تجريبية، ليرى فريق الفرونت شكل الإشعارات قبل وجود طلبات
+     */
+    private function createSampleNotifications(): void
+    {
+        $samples = [
+            'customer@nabtati.test' => ['أهلاً بك في نبتتي! تصفّح المشاتل واطلب نباتاتك المفضلة.', 'نصيحة: سجّل نباتاتك في حديقتك الشخصية لتصلك تذكيرات السقاية.'],
+            'manager1@nabtati.test' => ['تم تفعيل مشتلك، وأصبح ظاهراً للعملاء.'],
+        ];
+
+        foreach ($samples as $email => $messages) {
+            $user = User::where('email', $email)->first();
+
+            foreach ($messages as $message) {
+                $user?->notifications()->firstOrCreate(
+                    ['message' => $message],
+                    ['type' => NotificationType::General, 'is_read' => false]
+                );
             }
         }
     }
