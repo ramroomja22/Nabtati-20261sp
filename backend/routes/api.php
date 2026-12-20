@@ -8,7 +8,9 @@ use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\ProfileController;
 use App\Http\Controllers\Api\V1\Common\NotificationController;
 use App\Http\Controllers\Api\V1\Common\PaymentProofController;
+use App\Http\Controllers\Api\V1\Customer\CareReminderController;
 use App\Http\Controllers\Api\V1\Customer\CheckoutController;
+use App\Http\Controllers\Api\V1\Customer\GardenController;
 use App\Http\Controllers\Api\V1\Customer\OrderController as CustomerOrderController;
 use App\Http\Controllers\Api\V1\Customer\PaymentController as CustomerPaymentController;
 use App\Http\Controllers\Api\V1\Manager\CategoryController as ManagerCategoryController;
@@ -70,6 +72,22 @@ Route::prefix('v1')->group(function () {
             Route::post('/orders/{order}/cancel', [CustomerOrderController::class, 'cancel'])->whereNumber('order');
 
             Route::post('/orders/{order}/payments', [CustomerPaymentController::class, 'store'])->whereNumber('order');
+
+            Route::prefix('garden')->group(function () {
+                Route::get('/reminders/upcoming', [CareReminderController::class, 'upcoming']);
+                Route::put('/reminders/{reminder}', [CareReminderController::class, 'update'])->whereNumber('reminder');
+                Route::patch('/reminders/{reminder}/status', [CareReminderController::class, 'updateStatus'])->whereNumber('reminder');
+                Route::post('/reminders/{reminder}/done', [CareReminderController::class, 'complete'])->whereNumber('reminder');
+                Route::delete('/reminders/{reminder}', [CareReminderController::class, 'destroy'])->whereNumber('reminder');
+
+                Route::get('/plants', [GardenController::class, 'index']);
+                Route::post('/plants', [GardenController::class, 'store']);
+                Route::get('/plants/{plant}', [GardenController::class, 'show'])->whereNumber('plant');
+                Route::put('/plants/{plant}', [GardenController::class, 'update'])->whereNumber('plant');
+                Route::delete('/plants/{plant}', [GardenController::class, 'destroy'])->whereNumber('plant');
+                Route::post('/plants/{plant}/reminders', [CareReminderController::class, 'store'])->whereNumber('plant');
+                Route::get('/plants/{plant}/logs', [GardenController::class, 'logs'])->whereNumber('plant');
+            });
         });
 
         Route::prefix('admin')->middleware('role:admin')->group(function () {

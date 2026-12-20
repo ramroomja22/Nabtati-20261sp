@@ -4,12 +4,15 @@ namespace App\Models;
 
 use App\Enums\CareStatus;
 use App\Enums\CareType;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CareReminder extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'user_plant_id',
         'care_type',

@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Enums\CareStatus;
+use App\Enums\CareType;
 use App\Enums\NotificationType;
 use App\Enums\ProductType;
 use App\Enums\RoleName;
@@ -52,6 +54,36 @@ class DemoSeeder extends Seeder
         }
 
         $this->createSampleNotifications();
+        $this->createSampleGarden();
+    }
+
+    private function createSampleGarden(): void
+    {
+        $customer = User::where('email', 'customer@nabtati.test')->firstOrFail();
+
+        $plants = [
+            ['البوتس', 'بوتس الصالون', [[CareType::Watering, 7, 2], [CareType::Fertilizing, 30, 10]]],
+            ['الريحان', 'ريحان البلكون', [[CareType::Watering, 2, 0]]],
+            ['المونستيرا', 'مونستيرا غرفة النوم', [[CareType::Watering, 5, -1]]],
+        ];
+
+        foreach ($plants as [$typeName, $nickname, $reminders]) {
+            $plant = $customer->userPlants()->firstOrCreate(
+                ['nickname' => $nickname],
+                ['plant_type_id' => PlantType::where('common_name', $typeName)->value('id')]
+            );
+
+            foreach ($reminders as [$careType, $interval, $dueInDays]) {
+                $plant->careReminders()->updateOrCreate(
+                    ['care_type' => $careType],
+                    [
+                        'interval_days' => $interval,
+                        'next_date' => today()->addDays($dueInDays)->toDateString(),
+                        'status' => CareStatus::Active,
+                    ]
+                );
+            }
+        }
     }
 
     private function createSampleNotifications(): void
