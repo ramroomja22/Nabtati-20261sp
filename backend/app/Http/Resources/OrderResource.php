@@ -38,6 +38,11 @@ class OrderResource extends JsonResource
             'total_price' => (float) $this->total_price,
             'items_count' => $this->whenCounted('items'),
             'can_cancel' => $this->status === OrderStatus::PendingConfirmation,
+            'manager_actions' => $this->when($request->user()?->isNurseryManager() ?? false, fn () => [
+                'next_statuses' => array_map(fn (OrderStatus $status) => $status->value, $this->status->nextSteps($this->receive_type)),
+                'can_reject' => $this->status === OrderStatus::PendingConfirmation,
+                'can_cancel' => $this->status->isCancellableByManager(),
+            ]),
             'created_at' => $this->created_at?->toIso8601String(),
             'updated_at' => $this->updated_at?->toIso8601String(),
         ];

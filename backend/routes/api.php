@@ -16,6 +16,7 @@ use App\Http\Controllers\Api\V1\Manager\NurseryController as ManagerNurseryContr
 use App\Http\Controllers\Api\V1\Manager\OrderController as ManagerOrderController;
 use App\Http\Controllers\Api\V1\Manager\PaymentReviewController;
 use App\Http\Controllers\Api\V1\Manager\ProductController as ManagerProductController;
+use App\Http\Controllers\Api\V1\Manager\ReportController;
 use App\Http\Controllers\Api\V1\Public\NurseryController;
 use App\Http\Controllers\Api\V1\Public\PlantTypeController;
 use App\Http\Controllers\Api\V1\Public\ProductController;
@@ -96,11 +97,16 @@ Route::prefix('v1')->group(function () {
 
             Route::get('/orders', [ManagerOrderController::class, 'index']);
             Route::get('/orders/{order}', [ManagerOrderController::class, 'show'])->whereNumber('order');
+            Route::patch('/orders/{order}/status', [ManagerOrderController::class, 'updateStatus'])->whereNumber('order');
+            Route::post('/orders/{order}/reject', [ManagerOrderController::class, 'reject'])->whereNumber('order');
+            Route::post('/orders/{order}/cancel', [ManagerOrderController::class, 'cancel'])->whereNumber('order');
 
             Route::post('/orders/{order}/payments/{payment}/confirm', [PaymentReviewController::class, 'confirm'])
                 ->whereNumber(['order', 'payment']);
             Route::post('/orders/{order}/payments/{payment}/request-resubmit', [PaymentReviewController::class, 'requestResubmit'])
                 ->whereNumber(['order', 'payment']);
+
+            Route::get('/reports/sales', [ReportController::class, 'sales']);
         });
     });
 });

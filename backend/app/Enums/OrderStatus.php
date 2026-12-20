@@ -26,4 +26,24 @@ enum OrderStatus: string
             self::Rejected => 'مرفوض',
         };
     }
+
+    public function nextSteps(ReceiveType $receiveType): array
+    {
+        return match ($this) {
+            self::Confirmed => [self::Preparing],
+            self::Preparing => [$receiveType === ReceiveType::Delivery ? self::OutForDelivery : self::ReadyForPickup],
+            self::OutForDelivery, self::ReadyForPickup => [self::Completed],
+            default => [],
+        };
+    }
+
+    public function isCancellableByManager(): bool
+    {
+        return in_array($this, [self::Confirmed, self::Preparing, self::ReadyForPickup], true);
+    }
+
+    public function hasDeductedStock(): bool
+    {
+        return in_array($this, [self::Confirmed, self::Preparing, self::OutForDelivery, self::ReadyForPickup, self::Completed], true);
+    }
 }

@@ -20,11 +20,12 @@ class SendOrderStatusNotification implements ShouldQueueAfterCommit
     {
         $order = $event->order->loadMissing(['user', 'nursery']);
 
-        $this->notifications->send(
-            $order->user,
-            NotificationType::OrderUpdate,
-            sprintf('تم تحديث حالة طلبك رقم #%d من %s إلى: %s', $order->id, $order->nursery->name, $order->status->label()),
-            $order,
-        );
+        $message = sprintf('تم تحديث حالة طلبك رقم #%d من %s إلى: %s', $order->id, $order->nursery->name, $order->status->label());
+
+        if ($event->note) {
+            $message .= ' - السبب: '.$event->note;
+        }
+
+        $this->notifications->send($order->user, NotificationType::OrderUpdate, $message, $order);
     }
 }

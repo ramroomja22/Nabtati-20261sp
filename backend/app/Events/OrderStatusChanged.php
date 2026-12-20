@@ -14,6 +14,7 @@ class OrderStatusChanged
     public function __construct(
         public readonly Order $order,
         public readonly OrderStatus $previousStatus,
+        public readonly ?string $note = null,
     ) {
     }
 }
