@@ -7,6 +7,8 @@ use App\Enums\CareType;
 use App\Enums\NotificationType;
 use App\Enums\ProductType;
 use App\Enums\RoleName;
+use App\Enums\SpecialRequestStatus;
+use App\Enums\SpecialRequestType;
 use App\Enums\StoreStatus;
 use App\Models\Category;
 use App\Models\Nursery;
@@ -55,6 +57,25 @@ class DemoSeeder extends Seeder
 
         $this->createSampleNotifications();
         $this->createSampleGarden();
+        $this->createSampleSpecialRequest();
+    }
+
+    private function createSampleSpecialRequest(): void
+    {
+        $customer = User::where('email', 'customer@nabtati.test')->firstOrFail();
+        $nursery = Nursery::whereHas('manager', fn ($q) => $q->where('email', 'manager1@nabtati.test'))->firstOrFail();
+
+        $customer->specialRequests()->firstOrCreate(
+            ['nursery_id' => $nursery->id, 'request_type' => SpecialRequestType::GardenLandscaping],
+            [
+                'details' => 'تنسيق حديقة منزلية بمساحة 40 متراً مع زراعة ورود وعشب طبيعي.',
+                'location_address' => 'دمشق - المزة - شارع الجلاء',
+                'location_latitude' => 33.513800,
+                'location_longitude' => 36.276500,
+                'required_date' => today()->addDays(14)->toDateString(),
+                'status' => SpecialRequestStatus::Submitted,
+            ]
+        );
     }
 
     private function createSampleGarden(): void

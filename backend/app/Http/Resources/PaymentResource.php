@@ -12,6 +12,7 @@ class PaymentResource extends JsonResource
         return [
             'id' => $this->id,
             'order_id' => $this->order_id,
+            'special_request_id' => $this->special_request_id,
             'amount' => (float) $this->amount,
             'status' => $this->status->value,
             'status_label' => $this->status->label(),

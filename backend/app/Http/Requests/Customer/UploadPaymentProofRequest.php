@@ -9,7 +9,7 @@ class UploadPaymentProofRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        Gate::authorize('pay', $this->route('order'));
+        Gate::authorize('pay', $this->route('order') ?? $this->route('specialRequest'));
 
         return true;
     }

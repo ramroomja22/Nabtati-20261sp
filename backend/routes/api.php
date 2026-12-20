@@ -13,12 +13,14 @@ use App\Http\Controllers\Api\V1\Customer\CheckoutController;
 use App\Http\Controllers\Api\V1\Customer\GardenController;
 use App\Http\Controllers\Api\V1\Customer\OrderController as CustomerOrderController;
 use App\Http\Controllers\Api\V1\Customer\PaymentController as CustomerPaymentController;
+use App\Http\Controllers\Api\V1\Customer\SpecialRequestController as CustomerSpecialRequestController;
 use App\Http\Controllers\Api\V1\Manager\CategoryController as ManagerCategoryController;
 use App\Http\Controllers\Api\V1\Manager\NurseryController as ManagerNurseryController;
 use App\Http\Controllers\Api\V1\Manager\OrderController as ManagerOrderController;
 use App\Http\Controllers\Api\V1\Manager\PaymentReviewController;
 use App\Http\Controllers\Api\V1\Manager\ProductController as ManagerProductController;
 use App\Http\Controllers\Api\V1\Manager\ReportController;
+use App\Http\Controllers\Api\V1\Manager\SpecialRequestController as ManagerSpecialRequestController;
 use App\Http\Controllers\Api\V1\Public\NurseryController;
 use App\Http\Controllers\Api\V1\Public\PlantTypeController;
 use App\Http\Controllers\Api\V1\Public\ProductController;
@@ -73,6 +75,13 @@ Route::prefix('v1')->group(function () {
 
             Route::post('/orders/{order}/payments', [CustomerPaymentController::class, 'store'])->whereNumber('order');
 
+            Route::get('/special-requests', [CustomerSpecialRequestController::class, 'index']);
+            Route::post('/special-requests', [CustomerSpecialRequestController::class, 'store']);
+            Route::get('/special-requests/{specialRequest}', [CustomerSpecialRequestController::class, 'show'])->whereNumber('specialRequest');
+            Route::post('/special-requests/{specialRequest}/quotations/{quotation}/accept', [CustomerSpecialRequestController::class, 'acceptQuotation'])
+                ->whereNumber(['specialRequest', 'quotation']);
+            Route::post('/special-requests/{specialRequest}/payments', [CustomerSpecialRequestController::class, 'pay'])->whereNumber('specialRequest');
+
             Route::prefix('garden')->group(function () {
                 Route::get('/reminders/upcoming', [CareReminderController::class, 'upcoming']);
                 Route::put('/reminders/{reminder}', [CareReminderController::class, 'update'])->whereNumber('reminder');
@@ -125,6 +134,17 @@ Route::prefix('v1')->group(function () {
                 ->whereNumber(['order', 'payment']);
 
             Route::get('/reports/sales', [ReportController::class, 'sales']);
+
+            Route::get('/special-requests', [ManagerSpecialRequestController::class, 'index']);
+            Route::get('/special-requests/{specialRequest}', [ManagerSpecialRequestController::class, 'show'])->whereNumber('specialRequest');
+            Route::post('/special-requests/{specialRequest}/reject', [ManagerSpecialRequestController::class, 'reject'])->whereNumber('specialRequest');
+            Route::post('/special-requests/{specialRequest}/quotations', [ManagerSpecialRequestController::class, 'sendQuotation'])->whereNumber('specialRequest');
+            Route::post('/special-requests/{specialRequest}/schedule', [ManagerSpecialRequestController::class, 'schedule'])->whereNumber('specialRequest');
+            Route::post('/special-requests/{specialRequest}/complete', [ManagerSpecialRequestController::class, 'complete'])->whereNumber('specialRequest');
+            Route::post('/special-requests/{specialRequest}/payments/{payment}/confirm', [ManagerSpecialRequestController::class, 'confirmPayment'])
+                ->whereNumber(['specialRequest', 'payment']);
+            Route::post('/special-requests/{specialRequest}/payments/{payment}/request-resubmit', [ManagerSpecialRequestController::class, 'requestResubmit'])
+                ->whereNumber(['specialRequest', 'payment']);
         });
     });
 });
