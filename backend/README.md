@@ -1,58 +1,177 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Nabtati API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+REST API for **Nabtati**, a multi-nursery plant marketplace and plant care app.
+Built with Laravel 13 and MySQL, consumed by the React Native (Expo) mobile app.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Accounts:** register, login, profile, change password (Laravel Sanctum tokens)
+- **Roles:** customer, nursery manager, admin
+- **Admin:** activate or deactivate users and nurseries, manage the plant and soil encyclopedia with images, manage the assistant knowledge base
+- **Nursery manager:** store info and settings, categories, products with images, stock
+- **Encyclopedia:** plant and soil types with care information, images and the nurseries that sell them
+- **Plant suggestions:** plants ranked by light, space and care level
+- **Browsing:** nurseries sorted by distance, products with filters and sorting (plants, seeds, soil)
+- **Orders:** checkout split into one order per nursery, delivery fee by distance, arrangement service
+- **Payments:** upload transfer proof, manager confirms or asks for a new proof, stock deducted on confirmation
+- **Order flow:** preparing, out for delivery or ready for pickup, completed, reject, cancel with restock
+- **Reports:** sales summary for each nursery
+- **Special requests:** event arrangement, garden landscaping and planting assistance with quotations, payment and scheduling
+- **Garden:** personal plants, care reminders, care history and a daily reminder notification
+- **Smart assistant:** conversations answered from the knowledge base and encyclopedia, or by the Nabtati AI service
+- **Plant health:** initial assessment of a plant image by the Nabtati AI service
+- **Notifications:** in-app notifications sent through queued listeners
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Requirements
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.3+ with `intl`, `pdo_mysql`, `fileinfo`
+- Composer
+- MySQL 8 or MariaDB 10.11
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Installation
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Set these values in `.env`:
 
-## Contributing
+```env
+APP_URL=http://127.0.0.1:8000
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+DB_CONNECTION=mysql
+DB_DATABASE=nabtati_backend
+DB_USERNAME=root
+DB_PASSWORD=
 
-## Code of Conduct
+QUEUE_CONNECTION=database
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+ADMIN_EMAIL=admin@nabtati.test
+ADMIN_PASSWORD=change-me
 
-## Security Vulnerabilities
+ASSISTANT_DRIVER=knowledge_base
+ASSISTANT_URL=http://127.0.0.1:5000/chat
+PLANT_HEALTH_URL=http://127.0.0.1:5000/predict
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Create the database `nabtati_backend`, then:
 
-## License
+```bash
+php artisan migrate --seed
+php artisan storage:link
+php artisan serve
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+The API runs on `http://127.0.0.1:8000/api/v1`. Check it with `GET /api/v1/ping`.
+
+### Testing from a phone
+
+The phone and the computer must be on the same network.
+
+```bash
+php artisan serve --host=0.0.0.0 --port=8000
+```
+
+Use the computer IP address instead of `127.0.0.1`, both in the app and in `APP_URL`, for example `http://192.168.1.6:8000`. Image links are built from `APP_URL`.
+
+## Background work
+
+Notifications are sent by queued listeners:
+
+```bash
+php artisan queue:work
+```
+
+Care reminder notifications are sent daily at 08:00:
+
+```bash
+php artisan schedule:work
+```
+
+Or run it manually:
+
+```bash
+php artisan care:send-reminders
+```
+
+## AI service
+
+The assistant and the plant health assessment call the Nabtati AI service.
+
+| Feature | Setting | Request | Response |
+| --- | --- | --- | --- |
+| Assistant | `ASSISTANT_URL` | JSON: `question`, `history`, `context` | `{"answer": "..."}` |
+| Plant health | `PLANT_HEALTH_URL` | form-data file: `image` | `{"label": "...", "confidence": 0.87}` with optional `label_ar` and `advice` |
+
+`ASSISTANT_DRIVER=knowledge_base` answers from the knowledge base and encyclopedia without the AI service. Set it to `external` when the AI service is running. If a service is unavailable, the API returns `503`.
+
+## Demo data
+
+The seeder fills the encyclopedia, knowledge base, four nurseries with products, a garden and a special request in the local environment. Password for all demo users: `password`.
+
+| Role | Email |
+| --- | --- |
+| Admin | value of `ADMIN_EMAIL` |
+| Customer | customer@nabtati.test |
+| Manager, Al Yasmin nursery | manager1@nabtati.test |
+| Manager, Al Rabee nursery | manager2@nabtati.test |
+| Manager, Damascene Rose nursery | manager3@nabtati.test |
+| Manager waiting for approval | manager4@nabtati.test |
+
+Images are read from `database/seeders/images` (`plant-types`, `seeds`, `soil-types`, `products`).
+
+## Tests
+
+Tests use a separate database:
+
+```sql
+CREATE DATABASE nabtati_testing;
+```
+
+```bash
+php artisan test
+```
+
+## API
+
+All responses use the same JSON shape:
+
+```json
+{
+  "success": true,
+  "message": "OK",
+  "data": {}
+}
+```
+
+Errors return `success: false` with a message, and `errors` for validation (422).
+
+Send `Accept: application/json` with every request. Protected endpoints also need:
+
+```
+Authorization: Bearer {token}
+```
+
+The full list of endpoints with examples is in `Nabtati.postman_collection.json`.
+
+## Project structure
+
+```
+app/
+  Console/Commands/  scheduled commands
+  Enums/             fixed values (order status, product type, ...)
+  Events/            order, payment and special request events
+  Listeners/         queued notification listeners
+  Http/
+    Controllers/Api/V1/   Admin, Auth, Common, Customer, Manager, Public
+    Requests/             validation and authorization
+    Resources/            JSON output
+    Middleware/           role and active account checks
+  Models/
+  Policies/          ownership rules
+  Services/          business logic
+  Support/           unified API responses
+config/nabtati.php   AI service settings
+```
