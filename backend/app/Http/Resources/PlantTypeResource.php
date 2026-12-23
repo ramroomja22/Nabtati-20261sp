@@ -4,6 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
 
 class PlantTypeResource extends JsonResource
 {
@@ -13,6 +14,7 @@ class PlantTypeResource extends JsonResource
             'id' => $this->id,
             'common_name' => $this->common_name,
             'scientific_name' => $this->scientific_name,
+            'image_url' => $this->image_path ? Storage::disk('public')->url($this->image_path) : null,
             'description' => $this->description,
             'care' => [
                 'watering' => $this->watering_info,
@@ -25,6 +27,7 @@ class PlantTypeResource extends JsonResource
             'light_level' => $this->light_level?->value,
             'space_size' => $this->space_size?->value,
             'care_level' => $this->care_level?->value,
+            'available_in' => AvailableProductResource::collection($this->whenLoaded('products')),
         ];
     }
 }

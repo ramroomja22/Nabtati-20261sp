@@ -13,6 +13,7 @@ class SoilType extends Model
     protected $fillable = [
         'name',
         'scientific_name',
+        'image_path',
         'composition',
         'properties',
         'ph_range',

@@ -110,6 +110,8 @@ Route::prefix('v1')->group(function () {
 
             Route::apiResource('plant-types', AdminPlantTypeController::class)->only(['store', 'update', 'destroy']);
             Route::apiResource('soil-types', AdminSoilTypeController::class)->only(['store', 'update', 'destroy']);
+            Route::post('/plant-types/{plantType}/image', [AdminPlantTypeController::class, 'uploadImage'])->whereNumber('plantType');
+            Route::post('/soil-types/{soilType}/image', [AdminSoilTypeController::class, 'uploadImage'])->whereNumber('soilType');
         });
 
         Route::prefix('manager')->middleware('role:nursery_manager')->group(function () {

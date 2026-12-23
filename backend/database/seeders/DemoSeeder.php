@@ -18,6 +18,9 @@ use App\Models\Role;
 use App\Models\SoilType;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Http\File;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class DemoSeeder extends Seeder
 {
@@ -34,8 +37,8 @@ class DemoSeeder extends Seeder
         'الريحان' => ['الربيع وبداية الصيف', 7, 'تُزرع على عمق نصف سنتيمتر وتُرطّب التربة باستمرار.', 'حرارة دافئة وإضاءة جيدة، مع تجنب إغراق التربة.'],
         'البندورة' => ['نهاية الشتاء والربيع', 8, 'تُزرع في صواني إنبات على عمق نصف سنتيمتر، وتُنقل للأرض بعد 6 أسابيع.', 'حرارة بين 20 و 25 درجة، وإضاءة قوية بعد الإنبات.'],
         'النعناع' => ['الربيع', 12, 'تُنثر البذور على سطح التربة وتُضغط بخفة دون تغطيتها.', 'رطوبة مستمرة وإضاءة غير مباشرة حتى الإنبات.'],
-        'الخس' => ['الخريف والربيع', 6, 'تُزرع على عمق ربع سنتيمتر بمسافات 20 سنتيمتراً.', 'جو معتدل، والحرارة العالية تؤخر الإنبات.'],
-        'البقدونس' => ['الربيع والخريف', 21, 'تُنقع البذور في الماء 12 ساعة ثم تُزرع على عمق نصف سنتيمتر.', 'صبر على الإنبات البطيء مع رطوبة ثابتة.'],
+        'دوار الشمس' => ['الربيع', 8, 'تُزرع على عمق 2 سنتيمتر بمسافات 40 سنتيمتراً في مكان مشمس.', 'رطوبة معتدلة وشمس مباشرة، دون إغراق التربة.'],
+        'البتونيا' => ['نهاية الشتاء والربيع', 10, 'تُنثر البذور الناعمة على سطح التربة دون تغطيتها لأنها تحتاج الضوء لتنبت.', 'حرارة دافئة بين 22 و 25 درجة مع رش خفيف للماء.'],
     ];
 
     public function run(): void
@@ -56,6 +59,7 @@ class DemoSeeder extends Seeder
         }
 
         $this->createSampleNotifications();
+        $this->useEncyclopediaImages();
         $this->createSampleGarden();
         $this->createSampleSpecialRequest();
     }
@@ -76,6 +80,38 @@ class DemoSeeder extends Seeder
                 'status' => SpecialRequestStatus::Submitted,
             ]
         );
+    }
+
+    private function useEncyclopediaImages(): void
+    {
+        Product::whereNull('image_path')->with(['plantType', 'soilType'])->each(function (Product $product) {
+            $image = $product->product_type === ProductType::Seeds
+                ? $this->seedImage($product->plantType) ?? $product->plantType?->image_path
+                : $product->plantType?->image_path ?? $product->soilType?->image_path;
+
+            if ($image) {
+                $product->update(['image_path' => $image]);
+            }
+        });
+    }
+
+    private function seedImage(?PlantType $plantType): ?string
+    {
+        if (! $plantType) {
+            return null;
+        }
+
+        $name = Str::slug($plantType->scientific_name);
+
+        foreach (['jpg', 'jpeg', 'png', 'webp'] as $extension) {
+            $path = database_path("seeders/images/seeds/{$name}.{$extension}");
+
+            if (file_exists($path)) {
+                return Storage::disk('public')->putFileAs('seeds', new File($path), "{$name}.{$extension}");
+            }
+        }
+
+        return null;
     }
 
     private function createSampleGarden(): void
@@ -264,7 +300,7 @@ class DemoSeeder extends Seeder
                     ['outdoor', $P, 'لافندر', 22000, 18, 'اللافندر', null, null, null],
                     ['indoor', $P, 'سنسيفيريا صغيرة', 20000, 5, 'جلد النمر (سنسيفيريا)', null, null, null, false],
                     ['seeds', $S, 'بذور نعناع', 5000, 90, 'النعناع', null, 2, 'g'],
-                    ['seeds', $S, 'بذور خس', 4000, 70, 'الخس', null, 5, 'g'],
+                    ['seeds', $S, 'بذور دوار الشمس', 4000, 70, 'دوار الشمس', null, 20, 'g'],
                     ['soil', $T, 'تربة صبار 5 لتر', 9000, 40, null, 'تربة الصبار والعصاريات', 5, 'L'],
                     ['soil', $T, 'تربة نباتات داخلية 10 لتر', 14000, 35, null, 'تربة النباتات الداخلية', 10, 'L'],
                 ],
@@ -290,7 +326,7 @@ class DemoSeeder extends Seeder
                     ['outdoor', $P, 'ياسمين متسلق', 28000, 20, 'الياسمين', null, null, null],
                     ['outdoor', $P, 'لافندر أصيص صغير', 24000, 9, 'اللافندر', null, null, null],
                     ['indoor', $P, 'ريحان بأصيص', 10000, 30, 'الريحان', null, null, null],
-                    ['seeds', $S, 'بذور بقدونس', 3000, 60, 'البقدونس', null, 5, 'g'],
+                    ['seeds', $S, 'بذور بتونيا ملونة', 3500, 60, 'البتونيا', null, 1, 'g'],
                     ['seeds', $S, 'بذور ريحان عطري', 4500, 50, 'الريحان', null, 5, 'g'],
                     ['soil', $T, 'تربة ورود عضوية 10 لتر', 15000, 30, null, 'تربة الورود العضوية', 10, 'L'],
                     ['soil', $T, 'تربة زراعية عامة 20 لتر', 20000, 20, null, 'تربة زراعية عامة', 20, 'L'],

@@ -23,6 +23,6 @@ class SoilTypeController extends Controller
 
     public function show(SoilType $soilType): JsonResponse
     {
-        return ApiResponse::success(new SoilTypeResource($soilType));
+        return ApiResponse::success(new SoilTypeResource($this->service->withAvailability($soilType)));
     }
 }

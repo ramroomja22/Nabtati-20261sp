@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StorePlantTypeRequest;
 use App\Http\Requests\Admin\UpdatePlantTypeRequest;
+use App\Http\Requests\Admin\UploadEncyclopediaImageRequest;
 use App\Http\Resources\PlantTypeResource;
 use App\Models\PlantType;
 use App\Services\Catalog\EncyclopediaService;
@@ -29,6 +30,13 @@ class PlantTypeController extends Controller
         $plantType = $this->service->updatePlantType($plantType, $request->validated());
 
         return ApiResponse::success(new PlantTypeResource($plantType), 'Plant type updated successfully.');
+    }
+
+    public function uploadImage(UploadEncyclopediaImageRequest $request, PlantType $plantType): JsonResponse
+    {
+        $plantType = $this->service->updateImage($plantType, $request->file('image'), 'plant-types');
+
+        return ApiResponse::success(new PlantTypeResource($plantType), 'Plant type image uploaded successfully.');
     }
 
     public function destroy(PlantType $plantType): JsonResponse

@@ -16,6 +16,7 @@ class PlantType extends Model
     protected $fillable = [
         'common_name',
         'scientific_name',
+        'image_path',
         'description',
         'watering_info',
         'light_info',

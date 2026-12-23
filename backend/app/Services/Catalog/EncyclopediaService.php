@@ -5,6 +5,9 @@ namespace App\Services\Catalog;
 use App\Models\PlantType;
 use App\Models\SoilType;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 class EncyclopediaService
@@ -23,6 +26,27 @@ class EncyclopediaService
             ->orderBy('common_name')
             ->paginate($filters['per_page'])
             ->withQueryString();
+    }
+
+    public function withAvailability(Model $type): Model
+    {
+        return $type->load(['products' => fn ($q) => $q
+            ->visible()
+            ->with('nursery')
+            ->orderBy('price')]);
+    }
+
+    public function updateImage(Model $type, UploadedFile $image, string $folder): Model
+    {
+        $oldPath = $type->image_path;
+
+        $type->update(['image_path' => $image->store($folder, 'public')]);
+
+        if ($oldPath) {
+            Storage::disk('public')->delete($oldPath);
+        }
+
+        return $type->fresh();
     }
 
     public function createPlantType(array $data): PlantType

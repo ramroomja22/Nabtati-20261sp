@@ -23,6 +23,6 @@ class PlantTypeController extends Controller
 
     public function show(PlantType $plantType): JsonResponse
     {
-        return ApiResponse::success(new PlantTypeResource($plantType));
+        return ApiResponse::success(new PlantTypeResource($this->service->withAvailability($plantType)));
     }
 }

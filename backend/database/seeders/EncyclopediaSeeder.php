@@ -7,18 +7,41 @@ use App\Enums\LightLevel;
 use App\Enums\SpaceSize;
 use App\Models\PlantType;
 use App\Models\SoilType;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
+use Illuminate\Http\File;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class EncyclopediaSeeder extends Seeder
 {
     public function run(): void
     {
         foreach ($this->plants() as $plant) {
-            PlantType::updateOrCreate(['common_name' => $plant['common_name']], $plant);
+            $plantType = PlantType::updateOrCreate(['common_name' => $plant['common_name']], $plant);
+            $this->attachImage($plantType, 'plant-types');
         }
 
         foreach ($this->soils() as $soil) {
-            SoilType::updateOrCreate(['name' => $soil['name']], $soil);
+            $soilType = SoilType::updateOrCreate(['name' => $soil['name']], $soil);
+            $this->attachImage($soilType, 'soil-types');
+        }
+    }
+
+    private function attachImage(Model $type, string $folder): void
+    {
+        $name = Str::slug($type->scientific_name);
+
+        foreach (['jpg', 'jpeg', 'png', 'webp'] as $extension) {
+            $path = database_path("seeders/images/{$folder}/{$name}.{$extension}");
+
+            if (file_exists($path)) {
+                $type->update([
+                    'image_path' => Storage::disk('public')->putFileAs($folder, new File($path), "{$name}.{$extension}"),
+                ]);
+
+                return;
+            }
         }
     }
 
@@ -151,23 +174,23 @@ class EncyclopediaSeeder extends Seeder
                 'تربة غنية جيدة التصريف.',
                 LightLevel::Bright, SpaceSize::Medium, CareLevel::Medium],
 
-            ['الخس', 'Lactuca sativa',
-                'نبات ورقي سريع النمو يناسب الأجواء المعتدلة.',
-                'منتظمة تحافظ على رطوبة التربة.',
-                'إضاءة متوسطة، يتحمل الظل الجزئي.',
-                'بين 10 و 22 درجة مئوية.', 'رطوبة متوسطة.',
-                'سماد غني بالنيتروجين كل 3 أسابيع.',
-                'تربة خفيفة غنية.',
-                LightLevel::Medium, SpaceSize::Small, CareLevel::Easy],
+            ['دوار الشمس', 'Helianthus annuus',
+                'نبات مزهر بأزهار صفراء كبيرة تتجه نحو الشمس، يُزرع من البذور بسهولة.',
+                'سقاية عميقة مرة أو مرتين أسبوعياً، مع زيادتها في الحر.',
+                'يحتاج شمساً مباشرة 6 ساعات يومياً على الأقل.',
+                'بين 18 و 30 درجة مئوية.', 'رطوبة منخفضة إلى متوسطة.',
+                'سماد متوازن مرة شهرياً قبل الإزهار.',
+                'تربة جيدة التصريف، ويتحمل التربة الفقيرة.',
+                LightLevel::Bright, SpaceSize::Large, CareLevel::Easy],
 
-            ['البقدونس', 'Petroselinum crispum',
-                'عشبة ورقية تُستخدم في الطبخ، تنمو في الأصص والحديقة.',
-                'منتظمة دون إغراق.',
-                'إضاءة متوسطة إلى قوية.',
-                'بين 10 و 25 درجة مئوية.', 'رطوبة متوسطة.',
-                'سماد خفيف مرة شهرياً.',
-                'تربة غنية جيدة التصريف.',
-                LightLevel::Medium, SpaceSize::Small, CareLevel::Easy],
+            ['البتونيا', 'Petunia hybrida',
+                'نبات مزهر بألوان كثيرة، مناسب للأصص والشرفات والأحواض المعلقة.',
+                'عندما يجف سطح التربة، تقريباً كل يومين في الصيف.',
+                'شمس مباشرة أو إضاءة قوية لإزهار غزير.',
+                'بين 15 و 28 درجة مئوية.', 'رطوبة متوسطة.',
+                'سماد سائل للنباتات المزهرة كل أسبوعين.',
+                'تربة خفيفة غنية جيدة التصريف.',
+                LightLevel::Bright, SpaceSize::Small, CareLevel::Medium],
         ];
 
         $keys = ['common_name', 'scientific_name', 'description', 'watering_info', 'light_info',
