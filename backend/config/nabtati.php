@@ -4,9 +4,8 @@ return [
 
     'assistant' => [
         'driver' => env('ASSISTANT_DRIVER', 'knowledge_base'),
-        'openai_key' => env('OPENAI_API_KEY'),
-        'openai_model' => env('OPENAI_MODEL', 'gpt-4o-mini'),
-        'timeout' => (int) env('ASSISTANT_TIMEOUT', 20),
+        'url' => env('ASSISTANT_URL', 'http://127.0.0.1:5000/chat'),
+        'timeout' => (int) env('ASSISTANT_TIMEOUT', 30),
     ],
 
     'plant_health' => [

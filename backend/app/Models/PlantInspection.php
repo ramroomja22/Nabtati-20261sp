@@ -14,6 +14,13 @@ class PlantInspection extends Model
         'result',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'result' => 'array',
+        ];
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

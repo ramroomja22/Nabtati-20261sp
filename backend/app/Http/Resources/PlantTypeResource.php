@@ -27,6 +27,7 @@ class PlantTypeResource extends JsonResource
             'light_level' => $this->light_level?->value,
             'space_size' => $this->space_size?->value,
             'care_level' => $this->care_level?->value,
+            'match_score' => $this->whenHas('match_score'),
             'available_in' => AvailableProductResource::collection($this->whenLoaded('products')),
         ];
     }

@@ -3,8 +3,8 @@
 namespace App\Providers;
 
 use App\Services\Assistant\AssistantProvider;
+use App\Services\Assistant\ExternalAssistant;
 use App\Services\Assistant\KnowledgeBaseAssistant;
-use App\Services\Assistant\OpenAiAssistant;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -18,8 +18,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(AssistantProvider::class, function () {
             $config = config('nabtati.assistant');
 
-            if ($config['driver'] === 'openai' && $config['openai_key']) {
-                return new OpenAiAssistant($config['openai_key'], $config['openai_model'], $config['timeout']);
+            if ($config['driver'] === 'external') {
+                return new ExternalAssistant($config['url'], $config['timeout']);
             }
 
             return new KnowledgeBaseAssistant();

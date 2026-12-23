@@ -5,6 +5,7 @@ namespace App\Services\Catalog;
 use App\Models\PlantType;
 use App\Models\SoilType;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -26,6 +27,23 @@ class EncyclopediaService
             ->orderBy('common_name')
             ->paginate($filters['per_page'])
             ->withQueryString();
+    }
+
+    public function suggest(array $criteria): Collection
+    {
+        $criteria = array_filter($criteria);
+
+        return PlantType::query()
+            ->get()
+            ->each(function (PlantType $plant) use ($criteria) {
+                $plant->match_score = collect($criteria)
+                    ->filter(fn ($value, $column) => $plant->{$column}?->value === $value)
+                    ->count();
+            })
+            ->filter(fn (PlantType $plant) => $plant->match_score > 0)
+            ->sortBy([['match_score', 'desc'], ['common_name', 'asc']])
+            ->take(10)
+            ->values();
     }
 
     public function withAvailability(Model $type): Model

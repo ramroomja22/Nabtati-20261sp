@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\V1\Customer\CheckoutController;
 use App\Http\Controllers\Api\V1\Customer\GardenController;
 use App\Http\Controllers\Api\V1\Customer\OrderController as CustomerOrderController;
 use App\Http\Controllers\Api\V1\Customer\PaymentController as CustomerPaymentController;
+use App\Http\Controllers\Api\V1\Customer\PlantInspectionController;
 use App\Http\Controllers\Api\V1\Customer\SpecialRequestController as CustomerSpecialRequestController;
 use App\Http\Controllers\Api\V1\Manager\CategoryController as ManagerCategoryController;
 use App\Http\Controllers\Api\V1\Manager\NurseryController as ManagerNurseryController;
@@ -47,6 +48,7 @@ Route::prefix('v1')->group(function () {
     Route::get('/products/{product}', [ProductController::class, 'show'])->whereNumber('product');
 
     Route::get('/plant-types', [PlantTypeController::class, 'index']);
+    Route::get('/plant-types/suggestions', [PlantTypeController::class, 'suggestions']);
     Route::get('/plant-types/{plantType}', [PlantTypeController::class, 'show'])->whereNumber('plantType');
     Route::get('/soil-types', [SoilTypeController::class, 'index']);
     Route::get('/soil-types/{soilType}', [SoilTypeController::class, 'show'])->whereNumber('soilType');
@@ -90,6 +92,11 @@ Route::prefix('v1')->group(function () {
                 Route::get('/conversations/{conversation}', [AssistantController::class, 'show'])->whereNumber('conversation');
                 Route::delete('/conversations/{conversation}', [AssistantController::class, 'destroy'])->whereNumber('conversation');
             });
+
+            Route::post('/plant-inspections', [PlantInspectionController::class, 'store'])->middleware('throttle:ai');
+            Route::get('/plant-inspections', [PlantInspectionController::class, 'index']);
+            Route::get('/plant-inspections/{inspection}', [PlantInspectionController::class, 'show'])->whereNumber('inspection');
+            Route::delete('/plant-inspections/{inspection}', [PlantInspectionController::class, 'destroy'])->whereNumber('inspection');
 
             Route::prefix('garden')->group(function () {
                 Route::get('/reminders/upcoming', [CareReminderController::class, 'upcoming']);

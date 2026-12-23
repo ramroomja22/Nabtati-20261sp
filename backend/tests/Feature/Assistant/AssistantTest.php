@@ -70,17 +70,27 @@ class AssistantTest extends TestCase
         $this->assertStringContainsString('لم أجد معلومات كافية', $answer);
     }
 
-    public function test_openai_driver_uses_the_api_with_references(): void
+    public function test_external_service_answers_with_question_history_and_context(): void
     {
-        config(['nabtati.assistant.driver' => 'openai', 'nabtati.assistant.openai_key' => 'test-key']);
-        Http::fake(['api.openai.com/*' => Http::response(['choices' => [['message' => ['content' => 'اسقِ البوتس مرة أسبوعياً.']]]])]);
+        config(['nabtati.assistant.driver' => 'external', 'nabtati.assistant.url' => 'http://nabtati-ai.test/chat']);
+        Http::fake(['nabtati-ai.test/*' => Http::response(['answer' => 'اسقِ البوتس مرة أسبوعياً.'])]);
+        PlantType::factory()->create(['common_name' => 'البوتس', 'watering_info' => 'مرة أسبوعياً.']);
 
-        $this->postJson('/api/v1/assistant/ask', ['question' => 'كيف أسقي البوتس؟'])
+        $id = $this->postJson('/api/v1/assistant/ask', ['question' => 'كيف أسقي البوتس؟'])
             ->assertOk()
-            ->assertJsonPath('data.messages.1.content', 'اسقِ البوتس مرة أسبوعياً.');
+            ->assertJsonPath('data.messages.1.content', 'اسقِ البوتس مرة أسبوعياً.')
+            ->json('data.id');
 
-        Http::assertSent(fn ($request) => $request->hasHeader('Authorization', 'Bearer test-key')
-            && $request['messages'][array_key_last($request['messages'])]['content'] === 'كيف أسقي البوتس؟');
+        Http::assertSent(fn ($request) => $request->url() === 'http://nabtati-ai.test/chat'
+            && $request['question'] === 'كيف أسقي البوتس؟'
+            && $request['history'] === []
+            && str_contains($request['context'], 'مرة أسبوعياً'));
+
+        $this->postJson('/api/v1/assistant/ask', ['question' => 'وفي الشتاء؟', 'conversation_id' => $id])->assertOk();
+
+        Http::assertSent(fn ($request) => $request['question'] === 'وفي الشتاء؟'
+            && count($request['history']) === 2
+            && $request['history'][0] === ['role' => 'user', 'content' => 'كيف أسقي البوتس؟']);
     }
 
     public function test_provider_failure_returns_503_and_saves_nothing(): void
