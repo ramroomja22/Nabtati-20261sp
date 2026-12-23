@@ -191,6 +191,15 @@ class EncyclopediaSeeder extends Seeder
                 'سماد سائل للنباتات المزهرة كل أسبوعين.',
                 'تربة خفيفة غنية جيدة التصريف.',
                 LightLevel::Bright, SpaceSize::Small, CareLevel::Medium],
+
+            ['الفل العربي', 'Jasminum sambac',
+                'نوع من الياسمين بأزهار بيضاء كثيفة الرائحة، يزهر معظم أيام الصيف ويناسب الأصص.',
+                'مرتين أسبوعياً في الصيف مع الحفاظ على رطوبة خفيفة، وأقل في الشتاء.',
+                'شمس مباشرة صباحاً أو إضاءة قوية طوال اليوم.',
+                'بين 18 و 32 درجة مئوية، ولا يتحمل الصقيع.', 'رطوبة متوسطة إلى عالية.',
+                'سماد للنباتات المزهرة كل أسبوعين في موسم النمو.',
+                'تربة غنية جيدة التصريف مع قليل من الحموضة.',
+                LightLevel::Bright, SpaceSize::Medium, CareLevel::Medium],
         ];
 
         $keys = ['common_name', 'scientific_name', 'description', 'watering_info', 'light_info',

@@ -45,6 +45,8 @@ class DemoSeeder extends Seeder
     {
         $this->createCustomer();
 
+        $variants = [];
+
         foreach ($this->nurseries() as $data) {
             $nursery = $this->createNursery($data);
 
@@ -54,6 +56,14 @@ class DemoSeeder extends Seeder
             }
 
             foreach ($data['products'] as $product) {
+                $this->createProduct($nursery, $categories, $product);
+            }
+
+            $variants[] = [$nursery, $categories, $data['variants'] ?? []];
+        }
+
+        foreach ($variants as [$nursery, $categories, $products]) {
+            foreach ($products as $product) {
                 $this->createProduct($nursery, $categories, $product);
             }
         }
@@ -85,9 +95,7 @@ class DemoSeeder extends Seeder
     private function useEncyclopediaImages(): void
     {
         Product::whereNull('image_path')->with(['plantType', 'soilType'])->each(function (Product $product) {
-            $image = $product->product_type === ProductType::Seeds
-                ? $this->seedImage($product->plantType) ?? $product->plantType?->image_path
-                : $product->plantType?->image_path ?? $product->soilType?->image_path;
+            $image = $this->storeImage('products', $product->name) ?? $this->typeImage($product);
 
             if ($image) {
                 $product->update(['image_path' => $image]);
@@ -95,19 +103,28 @@ class DemoSeeder extends Seeder
         });
     }
 
-    private function seedImage(?PlantType $plantType): ?string
+    private function typeImage(Product $product): ?string
     {
-        if (! $plantType) {
-            return null;
+        if ($product->product_type === ProductType::Seeds && $product->plantType) {
+            $seedImage = $this->storeImage('seeds', Str::slug($product->plantType->scientific_name));
+
+            if ($seedImage) {
+                return $seedImage;
+            }
         }
 
-        $name = Str::slug($plantType->scientific_name);
+        return $product->plantType?->image_path ?? $product->soilType?->image_path;
+    }
 
+    private function storeImage(string $folder, string $name): ?string
+    {
         foreach (['jpg', 'jpeg', 'png', 'webp'] as $extension) {
-            $path = database_path("seeders/images/seeds/{$name}.{$extension}");
+            $path = database_path("seeders/images/{$folder}/{$name}.{$extension}");
 
             if (file_exists($path)) {
-                return Storage::disk('public')->putFileAs('seeds', new File($path), "{$name}.{$extension}");
+                $fileName = $folder === 'products' ? Str::uuid().".{$extension}" : "{$name}.{$extension}";
+
+                return Storage::disk('public')->putFileAs($folder, new File($path), $fileName);
             }
         }
 
@@ -277,6 +294,9 @@ class DemoSeeder extends Seeder
                     ['soil', $T, 'تربة زراعية عامة 10 لتر', 12000, 50, null, 'تربة زراعية عامة', 10, 'L'],
                     ['soil', $T, 'تربة إنبات بذور 5 لتر', 8000, 40, null, 'تربة إنبات البذور', 5, 'L'],
                 ],
+                'variants' => [
+                    ['outdoor', $P, 'فل عربي', 32000, 12, 'الفل العربي', null, null, null],
+                ],
             ],
             [
                 'manager_email' => 'manager2@nabtati.test',
@@ -304,6 +324,11 @@ class DemoSeeder extends Seeder
                     ['soil', $T, 'تربة صبار 5 لتر', 9000, 40, null, 'تربة الصبار والعصاريات', 5, 'L'],
                     ['soil', $T, 'تربة نباتات داخلية 10 لتر', 14000, 35, null, 'تربة النباتات الداخلية', 10, 'L'],
                 ],
+                'variants' => [
+                    ['indoor', $P, 'بوتس ذهبي', 26000, 14, 'البوتس', null, null, null],
+                    ['indoor', $P, 'بوتس ماربل', 32000, 5, 'البوتس', null, null, null],
+                    ['indoor', $P, 'بوتس نيون', 30000, 9, 'البوتس', null, null, null],
+                ],
             ],
             [
                 'manager_email' => 'manager3@nabtati.test',
@@ -330,6 +355,11 @@ class DemoSeeder extends Seeder
                     ['seeds', $S, 'بذور ريحان عطري', 4500, 50, 'الريحان', null, 5, 'g'],
                     ['soil', $T, 'تربة ورود عضوية 10 لتر', 15000, 30, null, 'تربة الورود العضوية', 10, 'L'],
                     ['soil', $T, 'تربة زراعية عامة 20 لتر', 20000, 20, null, 'تربة زراعية عامة', 20, 'L'],
+                ],
+                'variants' => [
+                    ['outdoor', $P, 'ورد جوري زهري', 38000, 6, 'الورد الجوري', null, null, null],
+                    ['outdoor', $P, 'ورد جوري أصفر', 40000, 0, 'الورد الجوري', null, null, null],
+                    ['outdoor', $P, 'فل عربي مزدوج', 36000, 7, 'الفل العربي', null, null, null],
                 ],
             ],
             [
