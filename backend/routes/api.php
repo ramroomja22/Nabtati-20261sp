@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\KnowledgeBaseController;
 use App\Http\Controllers\Api\V1\Admin\NurseryController as AdminNurseryController;
 use App\Http\Controllers\Api\V1\Admin\PlantTypeController as AdminPlantTypeController;
 use App\Http\Controllers\Api\V1\Admin\SoilTypeController as AdminSoilTypeController;
@@ -8,6 +9,7 @@ use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\ProfileController;
 use App\Http\Controllers\Api\V1\Common\NotificationController;
 use App\Http\Controllers\Api\V1\Common\PaymentProofController;
+use App\Http\Controllers\Api\V1\Customer\AssistantController;
 use App\Http\Controllers\Api\V1\Customer\CareReminderController;
 use App\Http\Controllers\Api\V1\Customer\CheckoutController;
 use App\Http\Controllers\Api\V1\Customer\GardenController;
@@ -45,9 +47,9 @@ Route::prefix('v1')->group(function () {
     Route::get('/products/{product}', [ProductController::class, 'show'])->whereNumber('product');
 
     Route::get('/plant-types', [PlantTypeController::class, 'index']);
-    Route::get('/plant-types/{plantType}', [PlantTypeController::class, 'show']);
+    Route::get('/plant-types/{plantType}', [PlantTypeController::class, 'show'])->whereNumber('plantType');
     Route::get('/soil-types', [SoilTypeController::class, 'index']);
-    Route::get('/soil-types/{soilType}', [SoilTypeController::class, 'show']);
+    Route::get('/soil-types/{soilType}', [SoilTypeController::class, 'show'])->whereNumber('soilType');
 
     Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::prefix('auth')->group(function () {
@@ -82,6 +84,13 @@ Route::prefix('v1')->group(function () {
                 ->whereNumber(['specialRequest', 'quotation']);
             Route::post('/special-requests/{specialRequest}/payments', [CustomerSpecialRequestController::class, 'pay'])->whereNumber('specialRequest');
 
+            Route::prefix('assistant')->group(function () {
+                Route::post('/ask', [AssistantController::class, 'ask'])->middleware('throttle:ai');
+                Route::get('/conversations', [AssistantController::class, 'index']);
+                Route::get('/conversations/{conversation}', [AssistantController::class, 'show'])->whereNumber('conversation');
+                Route::delete('/conversations/{conversation}', [AssistantController::class, 'destroy'])->whereNumber('conversation');
+            });
+
             Route::prefix('garden')->group(function () {
                 Route::get('/reminders/upcoming', [CareReminderController::class, 'upcoming']);
                 Route::put('/reminders/{reminder}', [CareReminderController::class, 'update'])->whereNumber('reminder');
@@ -112,6 +121,8 @@ Route::prefix('v1')->group(function () {
             Route::apiResource('soil-types', AdminSoilTypeController::class)->only(['store', 'update', 'destroy']);
             Route::post('/plant-types/{plantType}/image', [AdminPlantTypeController::class, 'uploadImage'])->whereNumber('plantType');
             Route::post('/soil-types/{soilType}/image', [AdminSoilTypeController::class, 'uploadImage'])->whereNumber('soilType');
+
+            Route::apiResource('knowledge-base', KnowledgeBaseController::class)->parameters(['knowledge-base' => 'entry']);
         });
 
         Route::prefix('manager')->middleware('role:nursery_manager')->group(function () {

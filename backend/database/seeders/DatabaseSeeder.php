@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             AdminSeeder::class,
             EncyclopediaSeeder::class,
+            KnowledgeBaseSeeder::class,
         ]);
 
         if (app()->isLocal()) {
