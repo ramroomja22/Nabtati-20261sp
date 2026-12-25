@@ -93,6 +93,17 @@ class AssistantTest extends TestCase
             && $request['history'][0] === ['role' => 'user', 'content' => 'كيف أسقي البوتس؟']);
     }
 
+    public function test_external_service_receives_knowledge_when_no_plant_matches(): void
+    {
+        config(['nabtati.assistant.driver' => 'external', 'nabtati.assistant.url' => 'http://nabtati-ai.test/chat']);
+        Http::fake(['nabtati-ai.test/*' => Http::response(['answer' => 'افحص رطوبة التربة.'])]);
+        KnowledgeBase::factory()->create(['title' => 'اصفرار الأوراق', 'content' => 'افحص رطوبة التربة أولاً.']);
+
+        $this->postJson('/api/v1/assistant/ask', ['question' => 'لماذا يحدث اصفرار الأوراق؟'])->assertOk();
+
+        Http::assertSent(fn ($request) => str_contains($request['context'], 'افحص رطوبة التربة أولاً'));
+    }
+
     public function test_provider_failure_returns_503_and_saves_nothing(): void
     {
         $this->app->bind(AssistantProvider::class, fn () => new class implements AssistantProvider

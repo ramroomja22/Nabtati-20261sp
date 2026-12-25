@@ -118,17 +118,28 @@ class DemoSeeder extends Seeder
 
     private function storeImage(string $folder, string $name): ?string
     {
-        foreach (['jpg', 'jpeg', 'png', 'webp'] as $extension) {
-            $path = database_path("seeders/images/{$folder}/{$name}.{$extension}");
+        $wanted = $this->imageKey($name);
 
-            if (file_exists($path)) {
-                $fileName = $folder === 'products' ? Str::uuid().".{$extension}" : "{$name}.{$extension}";
+        foreach (glob(database_path("seeders/images/{$folder}/*")) as $path) {
+            $extension = strtolower(pathinfo($path, PATHINFO_EXTENSION));
 
-                return Storage::disk('public')->putFileAs($folder, new File($path), $fileName);
+            if (! in_array($extension, ['jpg', 'jpeg', 'png', 'webp'], true) || $this->imageKey(pathinfo($path, PATHINFO_FILENAME)) !== $wanted) {
+                continue;
             }
+
+            $fileName = $folder === 'products' ? Str::uuid().".{$extension}" : "{$name}.{$extension}";
+
+            return Storage::disk('public')->putFileAs($folder, new File($path), $fileName);
         }
 
         return null;
+    }
+
+    private function imageKey(string $name): string
+    {
+        $name = str_replace(['أ', 'إ', 'آ', 'ة', 'ى', '-', '_'], ['ا', 'ا', 'ا', 'ه', 'ي', ' ', ' '], mb_strtolower($name));
+
+        return trim(preg_replace('/\s+/u', ' ', $name));
     }
 
     private function createSampleGarden(): void

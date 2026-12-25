@@ -36,6 +36,6 @@ class ExternalAssistant implements AssistantProvider
         $plants = $context['plants']->map(fn ($plant) => "{$plant->common_name}: السقاية: {$plant->watering_info} الإضاءة: {$plant->light_info} التسميد: {$plant->fertilizing_info}");
         $knowledge = $context['knowledge']->map(fn ($entry) => "{$entry->title}: {$entry->content}");
 
-        return $plants->merge($knowledge)->implode("\n");
+        return $plants->toBase()->merge($knowledge)->implode("\n");
     }
 }
